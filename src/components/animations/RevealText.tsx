@@ -7,6 +7,7 @@ interface WordRevealProps {
   className?: string;
   as?: 'h1' | 'h2' | 'h3';
   delay?: number;
+  immediate?: boolean;
 }
 
 export const WordReveal: React.FC<WordRevealProps> = ({
@@ -15,6 +16,7 @@ export const WordReveal: React.FC<WordRevealProps> = ({
   className = '',
   as: Tag = 'h2',
   delay = 0,
+  immediate = false,
 }) => {
   const words = text.split(' ');
   const normalizedHighlights = new Set(highlightWords.map((w) => w.toLowerCase()));
@@ -28,11 +30,12 @@ export const WordReveal: React.FC<WordRevealProps> = ({
           <span key={`${word}-${idx}`} className="inline-block overflow-hidden mr-[0.26em] align-bottom">
             <motion.span
               initial={{ y: '105%', opacity: 0 }}
-              whileInView={{ y: '0%', opacity: 1 }}
-              viewport={{ once: true, amount: 0.45 }}
+              animate={immediate ? { y: '0%', opacity: 1 } : undefined}
+              whileInView={immediate ? undefined : { y: '0%', opacity: 1 }}
+              viewport={immediate ? undefined : { once: true, amount: 0.1 }}
               transition={{
                 duration: 0.55,
-                delay: delay + idx * 0.055,
+                delay: delay + idx * 0.07,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className={`inline-block ${isHighlighted ? 'text-[#C18A32]' : ''}`}
