@@ -7,6 +7,9 @@ import {
   TITLE_SPONSOR,
 } from '@/data/sponsorsData';
 import { resolveSponsorLogo } from '@/utils/assetResolver';
+import bgFrame4Desktop from '@/assets/bg/frame_4.webp';
+import bgFrame4Mobile from '@/assets/bg/frame_4_mobile.webp';
+import { SectionBackground } from '@/components/common/SectionBackground';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
 import { WordReveal } from '@/components/animations/RevealText';
 
@@ -85,7 +88,8 @@ export const Frame10Sponsors: React.FC = () => {
       id="frame-10"
       className="relative py-20 sm:py-28 bg-[#E8D3B1] bg-islamic-lattice overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionBackground desktopSrc={bgFrame4Desktop} mobileSrc={bgFrame4Mobile} />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
           <span className="inline-block text-xs font-bold uppercase tracking-[0.26em] text-[#C18A32]">
             Partnership &amp; Patronage Gallery

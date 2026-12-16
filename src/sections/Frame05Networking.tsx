@@ -1,10 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, BriefcaseBusiness, Handshake, Lightbulb } from 'lucide-react';
-import netDesktop from '@/assets/bg/networking-handshake-desktop.svg';
+import netDesktop from '@/assets/bg/networking-handshake-desktop.webp';
 import netMobile from '@/assets/bg/networking-handshake-mobile.webp';
+import bgFrame5Desktop from '@/assets/bg/frame_5.webp';
+import bgFrame5Mobile from '@/assets/bg/frame_5_mobile.webp';
 import { NETWORKING_CARDS } from '@/data/eventData';
 import { ResponsivePicture } from '@/components/common/ResponsivePicture';
+import { SectionBackground } from '@/components/common/SectionBackground';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
 import { MaskReveal } from '@/components/animations/MaskReveal';
 import { WordReveal, LineReveal } from '@/components/animations/RevealText';
@@ -17,7 +20,8 @@ export const Frame05Networking: React.FC = () => {
       id="frame-05"
       className="relative py-20 sm:py-28 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionBackground desktopSrc={bgFrame5Desktop} mobileSrc={bgFrame5Mobile} />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Narrative + 4 Networking Cards */}
           <div className="lg:col-span-6">

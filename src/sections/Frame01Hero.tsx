@@ -1,7 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ChevronDown } from 'lucide-react';
 import frame1Desktop from '@/assets/bg/frame_1.webp';
 import frame1Mobile from '@/assets/bg/frame_1_mobile.webp';
@@ -9,40 +7,12 @@ import rifahLogoDefault from '@/assets/bg/rifah-logo.webp';
 import racLogoDefault from '@/assets/bg/rac-logo.webp';
 import { resolveBrandLogo } from '@/utils/assetResolver';
 import { EVENT_DETAILS } from '@/data/eventData';
-import { ResponsivePicture } from '@/components/common/ResponsivePicture';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
 import { WordReveal } from '@/components/animations/RevealText';
 
-gsap.registerPlugin(ScrollTrigger);
-
 export const Frame01Hero: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const bgRef = useRef<HTMLDivElement>(null);
-
   const rifahLogo = resolveBrandLogo('rifah-logo.png') ?? rifahLogoDefault;
   const racLogo = resolveBrandLogo('rac-logo') ?? racLogoDefault;
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    const ctx = gsap.context(() => {
-      if (bgRef.current && sectionRef.current) {
-        gsap.to(bgRef.current, {
-          yPercent: 14,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
 
   const scrollToAbout = () => {
     document.getElementById('frame-02')?.scrollIntoView({ behavior: 'smooth' });
@@ -51,51 +21,52 @@ export const Frame01Hero: React.FC = () => {
   return (
     <section
       id="frame-01"
-      ref={sectionRef}
-      className="relative min-h-screen overflow-hidden py-10 sm:py-16 flex items-center"
+      className="relative min-h-screen overflow-hidden bg-[#FBEBD0] py-8 sm:py-12 flex items-center"
     >
-      {/* Background Image Layer (Separate Desktop & Mobile) */}
-      <div ref={bgRef} className="absolute inset-0 scale-105 will-change-transform">
-        <ResponsivePicture
-          desktopSrc={frame1Desktop}
-          mobileSrc={frame1Mobile}
-          alt="RIFAH Annual Conclave 2027 Grand Islamic Summit Atrium"
-          loading="eager"
-          objectPosition="center center"
-        />
+      {/* Full-Size Contained Background Image Layer (No Zoom / No Crop / No Top Gap) */}
+      <div className="absolute inset-0">
+        <picture className="block h-full w-full">
+          <source media="(min-width: 768px)" srcSet={frame1Desktop} />
+          <img
+            src={frame1Mobile}
+            alt="RIFAH Annual Conclave 2027 Grand Islamic Summit Atrium"
+            loading="eager"
+            className="h-full w-full object-contain object-top"
+          />
+        </picture>
       </div>
 
-      {/* Hero Content */}
-      <div className="relative z-10 mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="relative mx-auto px-4 sm:px-10 lg:px-16 py-10 sm:py-14 text-center">
+      {/* Hero Content Positioned Cleanly Inside the Arch */}
+      <div className="relative z-10 mx-auto w-full max-w-3xl px-5 sm:px-10">
+        <div className="relative mx-auto px-2 sm:px-6 pt-24 sm:pt-28 pb-4 text-center">
 
           {/* 1. Presenter Line */}
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="text-sm sm:text-base md:text-lg uppercase tracking-[0.28em] font-bold text-[#C18A32]"
+            className="text-xs sm:text-base md:text-lg uppercase tracking-[0.26em] font-bold text-[#C18A32]"
           >
             {EVENT_DETAILS.presenter}
           </motion.p>
 
-          {/* 2. Brand Logos Pair (Large Size) */}
+          {/* 2. Brand Logos Pair */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex items-center justify-center gap-5 sm:gap-9 mt-5 mb-5"
+            className="relative z-10 flex items-center justify-center gap-4 sm:gap-7 mt-2.5 sm:mt-3 mb-2.5 sm:mb-3"
           >
             <img
               src={rifahLogo}
               alt="RIFAH Chamber of Commerce and Industry"
-              className="h-16 sm:h-24 md:h-28 w-auto object-contain"
+              className="h-11 sm:h-16 md:h-20 w-auto object-contain"
             />
-            <span className="h-14 sm:h-20 w-px bg-[#C18A32]/50" />
+            <span className="h-9 sm:h-14 w-px bg-[#C18A32]/50" />
             <img
               src={racLogo}
               alt="RAC — RIFAH Annual Conclave"
-              className="h-16 sm:h-24 md:h-28 w-auto object-contain"
+              className="h-11 sm:h-16 md:h-20 w-auto object-contain"
             />
           </motion.div>
 
@@ -106,7 +77,7 @@ export const Frame01Hero: React.FC = () => {
             highlightWords={['2027']}
             delay={0.55}
             immediate
-            className="mt-2 font-cormorant text-4xl sm:text-6xl lg:text-7xl font-bold tracking-wide text-[#382313] leading-[1.06]"
+            className="mt-1.5 sm:mt-2 font-cormorant text-[28px] sm:text-5xl lg:text-6xl font-bold tracking-wide text-[#382313] leading-[1.06]"
           />
 
           {/* 4. Host & Chapters (Sequential One-by-One) */}

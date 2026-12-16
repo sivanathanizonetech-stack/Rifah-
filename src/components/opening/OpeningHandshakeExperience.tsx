@@ -185,7 +185,7 @@ export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProp
 
       {/* Shared Character Wrapper Placed Directly on the Courtyard Floor (No Card, No Border) */}
       <div
-        className="pointer-events-none absolute bottom-[22%] sm:bottom-[16%] md:bottom-[14%] left-1/2 -translate-x-1/2 z-20 w-[235px] sm:w-[300px] md:w-[350px] lg:w-[385px] aspect-[1086/1448]"
+        className="pointer-events-none absolute bottom-[16%] sm:bottom-[15%] md:bottom-[14%] left-1/2 -translate-x-1/2 z-20 w-[215px] sm:w-[300px] md:w-[350px] lg:w-[385px] aspect-[1086/1448]"
       >
         {/* Subtle Ground Contact Shadow on Courtyard Marble */}
         <div

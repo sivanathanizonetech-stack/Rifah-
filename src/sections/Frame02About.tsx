@@ -3,8 +3,11 @@ import { motion } from 'framer-motion';
 import { Handshake, BookOpenCheck, Rocket, Sprout } from 'lucide-react';
 import aboutDesktop from '@/assets/bg/about-chamber-desktop.webp';
 import aboutMobile from '@/assets/bg/about-chamber-mobile.webp';
+import bgFrame2Desktop from '@/assets/bg/frame_2.webp';
+import bgFrame2Mobile from '@/assets/bg/frame_2_mobile.webp';
 import { ABOUT_FOCUS_ITEMS, EVENT_DETAILS } from '@/data/eventData';
 import { ResponsivePicture } from '@/components/common/ResponsivePicture';
+import { SectionBackground } from '@/components/common/SectionBackground';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
 import { MaskReveal } from '@/components/animations/MaskReveal';
 import { WordReveal, LineReveal } from '@/components/animations/RevealText';
@@ -17,7 +20,8 @@ export const Frame02About: React.FC = () => {
       id="frame-02"
       className="relative py-20 sm:py-28 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionBackground desktopSrc={bgFrame2Desktop} mobileSrc={bgFrame2Mobile} />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Arch-Masked Corporate Image (Vertical Curtain + Islamic Arch Shape) */}
           <div className="lg:col-span-5 order-2 lg:order-1">

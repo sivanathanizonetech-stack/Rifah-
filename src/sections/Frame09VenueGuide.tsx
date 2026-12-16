@@ -1,10 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { CarFront, ExternalLink, Info, MapPin, Navigation, Plane } from 'lucide-react';
-import venueDesktop from '@/assets/bg/venue-convention-desktop.svg';
-import venueMobile from '@/assets/bg/venue-convention-mobile.svg';
+import venueDesktop from '@/assets/bg/venue-convention-desktop.webp';
+import venueMobile from '@/assets/bg/venue-convention-mobile.webp';
+import bgFrame5Desktop from '@/assets/bg/frame_5.webp';
+import bgFrame5Mobile from '@/assets/bg/frame_5_mobile.webp';
 import { EVENT_DETAILS } from '@/data/eventData';
 import { ResponsivePicture } from '@/components/common/ResponsivePicture';
+import { SectionBackground } from '@/components/common/SectionBackground';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
 import { MaskReveal } from '@/components/animations/MaskReveal';
 import { WordReveal } from '@/components/animations/RevealText';
@@ -15,7 +18,8 @@ export const Frame09VenueGuide: React.FC = () => {
       id="frame-09"
       className="relative py-20 sm:py-28 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionBackground desktopSrc={bgFrame5Desktop} mobileSrc={bgFrame5Mobile} />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
           <span className="inline-block text-xs font-bold uppercase tracking-[0.26em] text-[#C18A32]">
             Venue &amp; Guest Guide

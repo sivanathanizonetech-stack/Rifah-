@@ -6,6 +6,9 @@ import imgMsme from '@/assets/bg/trichy-msme-centre.webp';
 import imgWholesale from '@/assets/bg/trichy-wholesale-market.webp';
 import imgPark from '@/assets/bg/trichy-business-park.webp';
 import imgCoworking from '@/assets/bg/trichy-coworking-hub.webp';
+import bgFrame2Desktop from '@/assets/bg/frame_2.webp';
+import bgFrame2Mobile from '@/assets/bg/frame_2_mobile.webp';
+import { SectionBackground } from '@/components/common/SectionBackground';
 import {
   BusinessCategory,
   TRICHY_BUSINESS_LOCATIONS,
@@ -56,7 +59,8 @@ export const Frame07ExploreBusiness: React.FC<Frame07ExploreBusinessProps> = ({
       id="frame-07"
       className="relative py-20 sm:py-28 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionBackground desktopSrc={bgFrame2Desktop} mobileSrc={bgFrame2Mobile} />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
           <span className="inline-block text-xs font-bold uppercase tracking-[0.26em] text-[#C18A32]">
             Entrepreneur&apos;s City Brief

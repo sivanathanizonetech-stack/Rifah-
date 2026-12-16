@@ -6,6 +6,9 @@ import imgMsme from '@/assets/bg/trichy-msme-centre.webp';
 import imgWholesale from '@/assets/bg/trichy-wholesale-market.webp';
 import imgPark from '@/assets/bg/trichy-business-park.webp';
 import imgCoworking from '@/assets/bg/trichy-coworking-hub.webp';
+import bgFrame3Desktop from '@/assets/bg/frame_3.webp';
+import bgFrame3Mobile from '@/assets/bg/frame_3_mobile.webp';
+import { SectionBackground } from '@/components/common/SectionBackground';
 import { EVENT_DETAILS } from '@/data/eventData';
 import {
   MAP_CATEGORIES,
@@ -70,7 +73,8 @@ export const Frame08BusinessMap: React.FC<Frame08BusinessMapProps> = ({ external
       id="frame-08"
       className="relative py-20 sm:py-28 bg-[#DFC7A0] bg-islamic-lattice overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionBackground desktopSrc={bgFrame3Desktop} mobileSrc={bgFrame3Mobile} />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
           <span className="inline-block text-xs font-bold uppercase tracking-[0.26em] text-[#593719]">
             Geographical Orientation

@@ -2,6 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Users, Mic, Store, Award } from 'lucide-react';
 import { CONCLAVE_HIGHLIGHTS, HighlightStat } from '@/data/eventData';
+import bgFrame3Desktop from '@/assets/bg/frame_3.webp';
+import bgFrame3Mobile from '@/assets/bg/frame_3_mobile.webp';
+import { SectionBackground } from '@/components/common/SectionBackground';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
 import { WordReveal } from '@/components/animations/RevealText';
 
@@ -133,7 +136,8 @@ export const Frame03Highlights: React.FC = () => {
       id="frame-03"
       className="relative py-20 sm:py-28 bg-[#DFC7A0] bg-islamic-lattice overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionBackground desktopSrc={bgFrame3Desktop} mobileSrc={bgFrame3Mobile} />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
           <motion.span
             initial={{ opacity: 0, y: 8 }}
