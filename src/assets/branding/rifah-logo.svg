@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 96" fill="none" role="img" aria-label="RIFAH Chamber of Commerce and Industry Emblem">
+  <defs>
+    <linearGradient id="rifahGold" x1="0" y1="0" x2="220" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4AF37" />
+      <stop offset="55%" stop-color="#C18A32" />
+      <stop offset="100%" stop-color="#8C5D19" />
+    </linearGradient>
+  </defs>
+  <!-- Architectural Arch Crest -->
+  <path d="M22 76V40C22 24 38 14 48 14C58 14 74 24 74 40V76" stroke="url(#rifahGold)" stroke-width="2.4" />
+  <path d="M30 76V43C30 30 41 22 48 22C55 22 66 30 66 43V76" stroke="url(#rifahGold)" stroke-width="1.3" stroke-opacity="0.7" />
+  <circle cx="48" cy="48" r="9" stroke="url(#rifahGold)" stroke-width="1.8" />
+  <path d="M48 39V57M39 48H57" stroke="url(#rifahGold)" stroke-width="1.2" />
+  <line x1="16" y1="76" x2="80" y2="76" stroke="url(#rifahGold)" stroke-width="2" />
+  <!-- Wordmark -->
+  <text x="94" y="47" fill="#382313" font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="28" letter-spacing="4">RIFAH</text>
+  <text x="95" y="64" fill="#593719" font-family="Manrope, sans-serif" font-weight="600" font-size="8.2" letter-spacing="1.6">CHAMBER OF COMMERCE</text>
+  <text x="95" y="75" fill="#C18A32" font-family="Manrope, sans-serif" font-weight="600" font-size="7.6" letter-spacing="1.5">TRICHY · AN-NOOR &amp; AL-KAMAR</text>
+</svg>

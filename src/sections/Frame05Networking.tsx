@@ -1,0 +1,98 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Award, BriefcaseBusiness, Handshake, Lightbulb } from 'lucide-react';
+import netDesktop from '@/assets/frames/frame05/desktop/networking-handshake-desktop.svg';
+import netMobile from '@/assets/frames/frame05/mobile/networking-handshake-mobile.jpg';
+import { NETWORKING_CARDS } from '@/data/eventData';
+import { ResponsivePicture } from '@/components/common/ResponsivePicture';
+import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
+import { MaskReveal } from '@/components/animations/MaskReveal';
+import { WordReveal, LineReveal } from '@/components/animations/RevealText';
+
+const CARD_ICONS = [Award, Handshake, BriefcaseBusiness, Lightbulb];
+
+export const Frame05Networking: React.FC = () => {
+  return (
+    <section
+      id="frame-05"
+      className="relative py-20 sm:py-28 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Narrative + 4 Networking Cards */}
+          <div className="lg:col-span-6">
+            <span className="inline-block text-xs font-bold uppercase tracking-[0.26em] text-[#C18A32]">
+              Connections &amp; Collaboration
+            </span>
+            <WordReveal
+              as="h2"
+              text="Business Networking"
+              highlightWords={['Networking']}
+              className="mt-2 font-cormorant text-4xl sm:text-5xl lg:text-6xl font-bold text-[#382313]"
+            />
+            <OrnamentalDivider className="my-5 !mx-0" width="md" />
+
+            <LineReveal
+              lines={[
+                'Connect with entrepreneurs, traders and professionals.',
+                'Discover new opportunities, build meaningful partnerships and strengthen business relationships.',
+              ]}
+              lineClassName="text-base sm:text-lg leading-relaxed text-[#593719] mb-1.5"
+            />
+
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {NETWORKING_CARDS.map((card, idx) => {
+                const Icon = CARD_ICONS[idx % CARD_ICONS.length];
+                return (
+                  <motion.div
+                    key={card.id}
+                    initial={{ opacity: 0, x: -16, y: 12 }}
+                    whileInView={{ opacity: 1, x: 0, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.55, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                    className="group rounded-2xl bg-[#FFF9ED] border border-[#C18A32]/35 hover:border-[#C18A32] p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5"
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8F0E3] border border-[#C18A32]/35 text-[#C18A32] group-hover:bg-[#C18A32] group-hover:text-[#FFF9ED] transition-colors">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C18A32]">
+                        {card.tag}
+                      </span>
+                    </div>
+                    <h3 className="font-cormorant text-xl sm:text-2xl font-bold text-[#382313]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 text-sm text-[#593719]/90 leading-relaxed">
+                      {card.description}
+                    </p>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Diagonal Split Mask Visual */}
+          <div className="lg:col-span-6">
+            <MaskReveal variant="diagonal-split">
+              <div className="relative p-2.5 sm:p-3.5 rounded-t-[200px] sm:rounded-t-[260px] rounded-b-3xl bg-[#FFF9ED] border border-[#C18A32]/55 shadow-gold-lg">
+                <div className="aspect-[3/4] lg:aspect-[16/11] overflow-hidden rounded-t-[190px] sm:rounded-t-[250px] rounded-b-2xl bg-[#E8D3B1]">
+                  <ResponsivePicture
+                    desktopSrc={netDesktop}
+                    mobileSrc={netMobile}
+                    alt="Two businessmen shaking hands in a golden-lit Islamic summit hall"
+                    objectPosition="center center"
+                  />
+                </div>
+                <div className="mt-3 px-4 pb-1 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#593719]">
+                  <span>Trusted Relationships</span>
+                  <span className="text-[#C18A32] font-semibold">B2B Conclave</span>
+                </div>
+              </div>
+            </MaskReveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
