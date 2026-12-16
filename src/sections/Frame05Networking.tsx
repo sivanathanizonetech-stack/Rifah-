@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, BriefcaseBusiness, Handshake, Lightbulb } from 'lucide-react';
-import netDesktop from '@/assets/frames/frame05/desktop/networking-handshake-desktop.svg';
-import netMobile from '@/assets/frames/frame05/mobile/networking-handshake-mobile.jpg';
+import netDesktop from '@/assets/bg/networking-handshake-desktop.svg';
+import netMobile from '@/assets/bg/networking-handshake-mobile.webp';
 import { NETWORKING_CARDS } from '@/data/eventData';
 import { ResponsivePicture } from '@/components/common/ResponsivePicture';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';

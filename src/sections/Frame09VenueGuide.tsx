@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { CarFront, ExternalLink, Info, MapPin, Navigation, Plane } from 'lucide-react';
-import venueDesktop from '@/assets/venue/venue-convention-desktop.svg';
-import venueMobile from '@/assets/venue/venue-convention-mobile.svg';
+import venueDesktop from '@/assets/bg/venue-convention-desktop.svg';
+import venueMobile from '@/assets/bg/venue-convention-mobile.svg';
 import { EVENT_DETAILS } from '@/data/eventData';
 import { ResponsivePicture } from '@/components/common/ResponsivePicture';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';

@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Compass, ExternalLink, MapPin, Navigation } from 'lucide-react';
-import imgIndustrial from '@/assets/business/trichy-industrial-hub.jpg';
-import imgMsme from '@/assets/business/trichy-msme-centre.jpg';
-import imgWholesale from '@/assets/business/trichy-wholesale-market.jpg';
-import imgPark from '@/assets/business/trichy-business-park.jpg';
-import imgCoworking from '@/assets/business/trichy-coworking-hub.jpg';
+import imgIndustrial from '@/assets/bg/trichy-industrial-hub.webp';
+import imgMsme from '@/assets/bg/trichy-msme-centre.webp';
+import imgWholesale from '@/assets/bg/trichy-wholesale-market.webp';
+import imgPark from '@/assets/bg/trichy-business-park.webp';
+import imgCoworking from '@/assets/bg/trichy-coworking-hub.webp';
 import { EVENT_DETAILS } from '@/data/eventData';
 import {
   MAP_CATEGORIES,

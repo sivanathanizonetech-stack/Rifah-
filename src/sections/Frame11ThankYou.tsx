@@ -2,9 +2,9 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
 import { Sparkles, ExternalLink } from 'lucide-react';
-import thankYouDesktop from '@/assets/frames/frame11/desktop/thankyou-mosque-desktop.svg';
-import thankYouMobile from '@/assets/frames/frame11/mobile/thankyou-mosque-mobile.jpg';
-import racLogoDefault from '@/assets/branding/rac-logo.svg';
+import thankYouDesktop from '@/assets/bg/thankyou-mosque-desktop.svg';
+import thankYouMobile from '@/assets/bg/thankyou-mosque-mobile.webp';
+import racLogoDefault from '@/assets/bg/rac-logo.webp';
 import { resolveBrandLogo } from '@/utils/assetResolver';
 import { EVENT_DETAILS } from '@/data/eventData';
 import { ResponsivePicture } from '@/components/common/ResponsivePicture';
@@ -20,8 +20,8 @@ export const Frame11ThankYou: React.FC = () => {
   const qrValue = hasOfficialUrl
     ? configuredUrl
     : typeof window !== 'undefined'
-    ? window.location.href
-    : 'https://rifah.org';
+      ? window.location.href
+      : 'https://rifah.org';
 
   return (
     <footer

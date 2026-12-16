@@ -11,7 +11,7 @@ import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
 import { WordReveal } from '@/components/animations/RevealText';
 
 const ProfileArchCard: React.FC<{ person: PersonProfile; index: number }> = ({ person, index }) => {
-  const portraitSrc = resolvePortrait(person.category, person.assetKey);
+  const portraitSrc = resolvePortrait(person.assetKey);
 
   return (
     <motion.article
@@ -23,10 +23,10 @@ const ProfileArchCard: React.FC<{ person: PersonProfile; index: number }> = ({ p
     >
       {/* Golden Islamic Arch Portrait Frame */}
       <motion.div
-        initial={{ clipPath: 'inset(100% 0% 0% 0% round 50% 50% 0 0)' }}
-        whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 0% 0% 0 0)' }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.85, delay: 0.08 + index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, scale: 0.96 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.55, delay: 0.06 + index * 0.05, ease: [0.22, 1, 0.36, 1] }}
         className="relative w-36 h-44 sm:w-40 sm:h-48 p-1.5 rounded-t-full rounded-b-xl border border-[#C18A32]/65 group-hover:border-[#D4AF37] bg-[#F8F0E3] shadow-sm transition-colors"
       >
         <div className="w-full h-full overflow-hidden rounded-t-full rounded-b-lg bg-gradient-to-b from-[#E8D3B1] to-[#F8F0E3] flex flex-col items-center justify-center relative">
@@ -34,7 +34,6 @@ const ProfileArchCard: React.FC<{ person: PersonProfile; index: number }> = ({ p
             <img
               src={portraitSrc}
               alt={person.name}
-              loading="lazy"
               className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
             />
           ) : (

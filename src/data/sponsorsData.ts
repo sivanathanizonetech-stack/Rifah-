@@ -11,7 +11,7 @@ export const TITLE_SPONSOR: SponsorEntry = {
   id: 'auto-idea',
   name: 'AUTO iDEA',
   tier: 'title',
-  assetKey: 'auto-idea',
+  assetKey: 'title_sponsors',
   monogram: 'Ai',
 };
 
@@ -20,7 +20,7 @@ export const CO_SPONSORS: SponsorEntry[] = [
     id: 'bright-lumiere',
     name: 'BRIGHT LUMIERE',
     tier: 'co',
-    assetKey: 'bright-lumiere',
+    assetKey: 'bright',
     monogram: 'BL',
   },
   {
@@ -34,14 +34,14 @@ export const CO_SPONSORS: SponsorEntry[] = [
     id: 'al-prince-home-care',
     name: 'AL-PRINCE HOME CARE',
     tier: 'co',
-    assetKey: 'al-prince-home-care',
+    assetKey: 'al',
     monogram: 'AP',
   },
   {
     id: 'essar-steel-industries',
     name: 'ESSAR STEEL INDUSTRIES',
     tier: 'co',
-    assetKey: 'essar-steel-industries',
+    assetKey: 'essar',
     monogram: 'ES',
   },
   {
@@ -55,7 +55,7 @@ export const CO_SPONSORS: SponsorEntry[] = [
     id: 'arcoking-doors',
     name: 'ARCOKING DOORS',
     tier: 'co',
-    assetKey: 'arcoking-doors',
+    assetKey: 'arcoking',
     monogram: 'AD',
   },
 ];
@@ -65,7 +65,7 @@ export const ASSOCIATE_SPONSORS: SponsorEntry[] = [
     id: 'articarm',
     name: 'ArticaRM',
     tier: 'associate',
-    assetKey: 'articarm',
+    assetKey: 'artica',
     monogram: 'AR',
   },
   {
@@ -86,7 +86,7 @@ export const ASSOCIATE_SPONSORS: SponsorEntry[] = [
     id: 'majestic-maharaja',
     name: 'MAJESTIC MAHARAJA',
     tier: 'associate',
-    assetKey: 'majestic-maharaja',
+    assetKey: 'maha_raja',
     monogram: 'MM',
   },
   {
@@ -100,14 +100,14 @@ export const ASSOCIATE_SPONSORS: SponsorEntry[] = [
     id: 'apple-agency',
     name: 'APPLE AGENCY',
     tier: 'associate',
-    assetKey: 'apple-agency',
+    assetKey: 'apple_agency',
     monogram: 'AA',
   },
   {
-    id: 'anbu-group-of-companies',
-    name: 'ANBU GROUP OF COMPANIES',
+    id: 'asin-group-of-companies',
+    name: 'ASIA GROUP OF COMPANIES',
     tier: 'associate',
-    assetKey: 'anbu-group-of-companies',
-    monogram: 'AG',
+    assetKey: 'asian',
+    monogram: 'asian',
   },
 ];

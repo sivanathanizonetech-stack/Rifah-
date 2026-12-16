@@ -4,7 +4,7 @@ export interface PersonProfile {
   role: string;
   category: 'leadership' | 'speaker' | 'guest';
   initials: string;
-  /** Optional asset filename placed under src/assets/leaders, speakers, or guests */
+  /** Optional asset filename placed under src/assets/guests/ */
   assetKey: string;
 }
 
@@ -15,7 +15,7 @@ export const LEADERSHIP_PROFILES: PersonProfile[] = [
     role: 'National Chairman (event brochure designation)',
     category: 'leadership',
     initials: 'SAH',
-    assetKey: 's-ameenul-hasan',
+    assetKey: 'national_chairman',
   },
   {
     id: 'younis-sait',
@@ -23,7 +23,7 @@ export const LEADERSHIP_PROFILES: PersonProfile[] = [
     role: 'State President',
     category: 'leadership',
     initials: 'YS',
-    assetKey: 'younis-sait',
+    assetKey: 'state_president',
   },
 ];
 
@@ -34,7 +34,7 @@ export const SPEAKER_PROFILES: PersonProfile[] = [
     role: 'Managing Director, Majestic Maharaja Retail Pvt. Ltd.',
     category: 'speaker',
     initials: 'MSA',
-    assetKey: 'dr-ms-asif-ali',
+    assetKey: 'asif_ali',
   },
   {
     id: 'prince-faraqualeeth-raja',
@@ -42,7 +42,7 @@ export const SPEAKER_PROFILES: PersonProfile[] = [
     role: 'Trainer and Consultant.',
     category: 'speaker',
     initials: 'PFR',
-    assetKey: 'prince-faraqualeeth-raja',
+    assetKey: 'prince',
   },
   {
     id: 'umer-muthar',
@@ -50,7 +50,7 @@ export const SPEAKER_PROFILES: PersonProfile[] = [
     role: 'Founder, Go Buttons.',
     category: 'speaker',
     initials: 'UM',
-    assetKey: 'umer-muthar',
+    assetKey: 'umer',
   },
   {
     id: 'reehana-ameer',
@@ -58,7 +58,7 @@ export const SPEAKER_PROFILES: PersonProfile[] = [
     role: 'Founder, SMAART Healthcare & SMAART Institute.',
     category: 'speaker',
     initials: 'RA',
-    assetKey: 'reehana-ameer',
+    assetKey: 'reehana',
   },
 ];
 
@@ -69,7 +69,7 @@ export const GUEST_PROFILES: PersonProfile[] = [
     role: 'Secretary & Correspondent, Jamal Mohamed College (Autonomous).',
     category: 'guest',
     initials: 'AKN',
-    assetKey: 'dr-ak-khaja-nazeemudeen',
+    assetKey: 'khaja',
   },
   {
     id: 'ma-aleem',
@@ -77,7 +77,7 @@ export const GUEST_PROFILES: PersonProfile[] = [
     role: 'Senior Neurologist, Epileptologist and Director, ABC Hospital.',
     category: 'guest',
     initials: 'MAA',
-    assetKey: 'prof-dr-ma-aleem',
+    assetKey: 'aleem',
   },
   {
     id: 'zameer-basha',
@@ -85,7 +85,7 @@ export const GUEST_PROFILES: PersonProfile[] = [
     role: 'SCuris Shanawaz Hospital.',
     category: 'guest',
     initials: 'AZB',
-    assetKey: 'dr-a-zameer-basha',
+    assetKey: 'zameer',
   },
   {
     id: 'noor-mohamed',
@@ -93,6 +93,23 @@ export const GUEST_PROFILES: PersonProfile[] = [
     role: 'Bharath Constructions.',
     category: 'guest',
     initials: 'NM',
-    assetKey: 'noor-mohamed',
+    assetKey: 'noor',
+  },
+  {
+    id: 'noor-mohamed',
+    name: 'Haji. Dr.M.N.Mohamed Rafi',
+    role: 'B.E., D.Arch., D.Sc.,',
+    category: 'guest',
+    initials: 'NM',
+    assetKey: 'haji',
+  },
+  {
+    id: 'noor-mohamed',
+    name: 'Moulavi.Muhammad Haneefa Manbayee',
+    role: 'State President Jamaat-e-Islami Hind , Tamil Nadu',
+    category: 'guest',
+    initials: 'NM',
+    assetKey: 'han',
   },
 ];
+

@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Handshake, BookOpenCheck, Rocket, Sprout } from 'lucide-react';
-import aboutDesktop from '@/assets/frames/frame02/desktop/about-chamber-desktop.jpg';
-import aboutMobile from '@/assets/frames/frame02/mobile/about-chamber-mobile.jpg';
+import aboutDesktop from '@/assets/bg/about-chamber-desktop.webp';
+import aboutMobile from '@/assets/bg/about-chamber-mobile.webp';
 import { ABOUT_FOCUS_ITEMS, EVENT_DETAILS } from '@/data/eventData';
 import { ResponsivePicture } from '@/components/common/ResponsivePicture';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';

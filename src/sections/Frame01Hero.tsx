@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Calendar, MapPin, ChevronDown } from 'lucide-react';
-import heroDesktop from '@/assets/frames/frame01/desktop/hero-summit-desktop.jpg';
-import heroMobile from '@/assets/frames/frame01/mobile/hero-summit-mobile.jpg';
-import rifahLogoDefault from '@/assets/branding/rifah-logo.svg';
-import racLogoDefault from '@/assets/branding/rac-logo.svg';
+import heroDesktop from '@/assets/bg/hero-summit-desktop.webp';
+import heroMobile from '@/assets/bg/hero-summit-mobile.webp';
+import rifahLogoDefault from '@/assets/bg/rifah-logo.webp';
+import racLogoDefault from '@/assets/bg/rac-logo.webp';
 import { resolveBrandLogo } from '@/utils/assetResolver';
 import { EVENT_DETAILS } from '@/data/eventData';
 import { useCountdown } from '@/hooks/useCountdown';
@@ -22,7 +22,7 @@ export const Frame01Hero: React.FC = () => {
   const archPathRef = useRef<SVGPathElement>(null);
   const countdown = useCountdown(EVENT_DETAILS.isoDate);
 
-  const rifahLogo = resolveBrandLogo('rifah-logo') ?? rifahLogoDefault;
+  const rifahLogo = resolveBrandLogo('rifah-logo.png') ?? rifahLogoDefault;
   const racLogo = resolveBrandLogo('rac-logo') ?? racLogoDefault;
 
   useEffect(() => {

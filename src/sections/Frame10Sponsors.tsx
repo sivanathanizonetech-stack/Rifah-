@@ -21,7 +21,7 @@ const SponsorBoxCard: React.FC<{
     <motion.article
       initial={{ opacity: 0, y: 18, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ duration: 0.55, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
       className={`group relative rounded-2xl bg-[#FFF9ED] border border-[#C18A32]/50 hover:border-[#D4AF37] shadow-card hover:shadow-gold transition-all duration-300 hover:-translate-y-1 flex flex-col items-center justify-between text-center ${
         featured ? 'p-7 sm:p-10' : 'p-4 sm:p-6'
@@ -40,7 +40,6 @@ const SponsorBoxCard: React.FC<{
           <img
             src={logoSrc}
             alt={`${sponsor.name} Logo`}
-            loading="lazy"
             className="max-h-[82%] max-w-[88%] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
