@@ -3,6 +3,7 @@ import { AnimatePresence } from 'framer-motion';
 import { RacLoader } from '@/components/opening/RacLoader';
 import { OpeningHandshakeExperience } from '@/components/opening/OpeningHandshakeExperience';
 import { FloatingControls } from '@/components/common/FloatingControls';
+import { GoldGlitterOverlay } from '@/components/common/GoldGlitterOverlay';
 import { Frame01Hero } from '@/sections/Frame01Hero';
 import { Frame02About } from '@/sections/Frame02About';
 import { Frame03Highlights } from '@/sections/Frame03Highlights';
@@ -60,6 +61,7 @@ export function App() {
             <Frame10Sponsors />
           </main>
           <Frame11ThankYou />
+          <GoldGlitterOverlay />
           <FloatingControls />
         </>
       )}

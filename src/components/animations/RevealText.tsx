@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 
 interface WordRevealProps {
   text: string;
@@ -18,11 +18,15 @@ export const WordReveal: React.FC<WordRevealProps> = ({
   delay = 0,
   immediate = false,
 }) => {
+  const containerRef = useRef<HTMLHeadingElement>(null);
+  const inView = useInView(containerRef, { once: true, amount: 0.05 });
+  const shouldShow = immediate || inView;
+
   const words = text.split(' ');
   const normalizedHighlights = new Set(highlightWords.map((w) => w.toLowerCase()));
 
   return (
-    <Tag className={className}>
+    <Tag ref={containerRef} className={className}>
       {words.map((word, idx) => {
         const clean = word.replace(/[.,!?]/g, '').toLowerCase();
         const isHighlighted = normalizedHighlights.has(clean);
@@ -30,9 +34,7 @@ export const WordReveal: React.FC<WordRevealProps> = ({
           <span key={`${word}-${idx}`} className="inline-block overflow-hidden mr-[0.26em] align-bottom">
             <motion.span
               initial={{ y: '105%', opacity: 0 }}
-              animate={immediate ? { y: '0%', opacity: 1 } : undefined}
-              whileInView={immediate ? undefined : { y: '0%', opacity: 1 }}
-              viewport={immediate ? undefined : { once: true, amount: 0.1 }}
+              animate={shouldShow ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }}
               transition={{
                 duration: 0.55,
                 delay: delay + idx * 0.07,
@@ -62,14 +64,16 @@ export const LineReveal: React.FC<LineRevealProps> = ({
   lineClassName = '',
   delay = 0,
 }) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(containerRef, { once: true, amount: 0.05 });
+
   return (
-    <div className={className}>
+    <div ref={containerRef} className={className}>
       {lines.map((line, idx) => (
         <div key={idx} className="overflow-hidden">
           <motion.p
             initial={{ y: '100%', opacity: 0 }}
-            whileInView={{ y: '0%', opacity: 1 }}
-            viewport={{ once: true, amount: 0.35 }}
+            animate={inView ? { y: '0%', opacity: 1 } : { y: '100%', opacity: 0 }}
             transition={{
               duration: 0.6,
               delay: delay + idx * 0.1,

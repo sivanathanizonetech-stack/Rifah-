@@ -5,7 +5,6 @@ import imgIndustrial from '@/assets/bg/trichy-industrial-hub.webp';
 import imgMsme from '@/assets/bg/trichy-msme-centre.webp';
 import imgWholesale from '@/assets/bg/trichy-wholesale-market.webp';
 import imgPark from '@/assets/bg/trichy-business-park.webp';
-import imgCoworking from '@/assets/bg/trichy-coworking-hub.webp';
 import bgFrame3Desktop from '@/assets/bg/frame_3.webp';
 import bgFrame3Mobile from '@/assets/bg/frame_3_mobile.webp';
 import { SectionBackground } from '@/components/common/SectionBackground';
@@ -17,7 +16,6 @@ import {
   TrichyBusinessLocation,
 } from '@/data/trichyBusinessData';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
-import { MaskReveal } from '@/components/animations/MaskReveal';
 import { WordReveal } from '@/components/animations/RevealText';
 
 const BUSINESS_IMAGES: Record<TrichyBusinessLocation['imageKey'], string> = {
@@ -25,7 +23,6 @@ const BUSINESS_IMAGES: Record<TrichyBusinessLocation['imageKey'], string> = {
   msme: imgMsme,
   wholesale: imgWholesale,
   park: imgPark,
-  coworking: imgCoworking,
 };
 
 // Map projection bounds across Tiruchirappalli business corridor
@@ -71,12 +68,12 @@ export const Frame08BusinessMap: React.FC<Frame08BusinessMapProps> = ({ external
   return (
     <section
       id="frame-08"
-      className="relative py-20 sm:py-28 bg-[#DFC7A0] bg-islamic-lattice overflow-hidden"
+      className="relative pt-24 sm:pt-32 pb-16 sm:pb-24 bg-[#DFC7A0] bg-islamic-lattice overflow-hidden"
     >
-      <SectionBackground desktopSrc={bgFrame3Desktop} mobileSrc={bgFrame3Mobile} />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionBackground desktopSrc={bgFrame3Desktop} mobileSrc={bgFrame3Mobile} fitClassName="object-fill" />
+      <div className="relative z-10 mx-auto max-w-6xl px-6 sm:px-12">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-block text-xs font-bold uppercase tracking-[0.26em] text-[#593719]">
+          <span className="inline-block font-cormorant text-sm sm:text-base md:text-lg font-bold uppercase tracking-[0.26em] text-[#593719]">
             Geographical Orientation
           </span>
           <WordReveal
@@ -92,7 +89,7 @@ export const Frame08BusinessMap: React.FC<Frame08BusinessMapProps> = ({ external
         </div>
 
         {/* Category Filter Panel */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           {MAP_CATEGORIES.map((cat) => {
             const active = activeCategory === cat;
             return (
@@ -120,10 +117,10 @@ export const Frame08BusinessMap: React.FC<Frame08BusinessMapProps> = ({ external
         </div>
 
         {/* Interactive Sandal Map + Detail Card Split */}
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* Interactive Sandal Cartographic Map */}
-          <MaskReveal variant="polygon-diamond" className="lg:col-span-8 flex flex-col">
-          <div className="h-full rounded-3xl bg-[#F8F0E3] border border-[#C18A32]/55 shadow-gold-lg p-3 sm:p-5 flex flex-col justify-between">
+          <div className="lg:col-span-8 flex flex-col min-w-0">
+          <div className="h-full rounded-3xl bg-[#F8F0E3] border border-[#C18A32]/55 shadow-gold-lg p-3 sm:p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between px-2 pb-3 border-b border-[#C18A32]/25">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#593719]">
                 <Compass className="w-4 h-4 text-[#C18A32]" />
@@ -137,7 +134,7 @@ export const Frame08BusinessMap: React.FC<Frame08BusinessMapProps> = ({ external
             <div className="relative mt-3 w-full overflow-hidden rounded-2xl bg-[#E8D3B1]/65 border border-[#C18A32]/30">
               <svg
                 viewBox="0 0 800 500"
-                className="w-full h-auto min-h-[300px] sm:min-h-[380px]"
+                className="w-full h-auto min-h-[240px] sm:min-h-[320px]"
                 role="img"
                 aria-label="Interactive map of Tiruchirappalli business locations and event venue"
               >
@@ -310,27 +307,25 @@ export const Frame08BusinessMap: React.FC<Frame08BusinessMapProps> = ({ external
               </span>
             </div>
           </div>
-          </MaskReveal>
+          </div>
 
           {/* Selected Location Detail Card */}
-          <div className="lg:col-span-4 flex flex-col">
+          <div className="lg:col-span-4 flex flex-col min-w-0">
             <motion.div
               key={selectedLocation.id}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
-              className="h-full rounded-3xl bg-[#FFF9ED] border border-[#C18A32]/55 p-5 sm:p-6 shadow-gold-lg flex flex-col justify-between"
+              className="h-full rounded-3xl bg-[#FFF9ED] border border-[#C18A32]/55 p-4 sm:p-5 shadow-gold-lg flex flex-col justify-between"
             >
               <div>
-                <MaskReveal variant="circular">
-                  <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-[#C18A32]/35 bg-[#E8D3B1]">
-                    <img
-                      src={BUSINESS_IMAGES[selectedLocation.imageKey]}
-                      alt={selectedLocation.name}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </MaskReveal>
+                <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-[#C18A32]/35 bg-[#E8D3B1]">
+                  <img
+                    src={BUSINESS_IMAGES[selectedLocation.imageKey]}
+                    alt={selectedLocation.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
 
                 <div className="mt-4">
                   <span className="inline-block rounded-full bg-[#F8F0E3] border border-[#C18A32]/35 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#C18A32]">

@@ -63,14 +63,7 @@ export const SPEAKER_PROFILES: PersonProfile[] = [
 ];
 
 export const GUEST_PROFILES: PersonProfile[] = [
-  {
-    id: 'khaja-nazeemudeen',
-    name: 'Dr. A.K. Khaja Nazeemudeen, D.Litt (USA)',
-    role: 'Secretary & Correspondent, Jamal Mohamed College (Autonomous).',
-    category: 'guest',
-    initials: 'AKN',
-    assetKey: 'khaja',
-  },
+
   {
     id: 'ma-aleem',
     name: 'Prof. Dr. M. A. Aleem',
@@ -96,20 +89,28 @@ export const GUEST_PROFILES: PersonProfile[] = [
     assetKey: 'noor',
   },
   {
-    id: 'noor-mohamed',
+    id: 'mohamed-rafi',
     name: 'Haji. Dr.M.N.Mohamed Rafi',
     role: 'B.E., D.Arch., D.Sc.,',
     category: 'guest',
-    initials: 'NM',
+    initials: 'MNR',
     assetKey: 'haji',
   },
   {
-    id: 'noor-mohamed',
+    id: 'muhammad-haneefa',
     name: 'Moulavi.Muhammad Haneefa Manbayee',
     role: 'State President Jamaat-e-Islami Hind , Tamil Nadu',
     category: 'guest',
-    initials: 'NM',
+    initials: 'MHM',
     assetKey: 'han',
+  },
+  {
+    id: 'khaja-nazeemudeen',
+    name: 'Dr. A.K. Khaja Nazeemudeen, D.Litt (USA)',
+    role: 'Secretary & Correspondent, Jamal Mohamed College (Autonomous).',
+    category: 'guest',
+    initials: 'AKN',
+    assetKey: 'khaja',
   },
 ];
 

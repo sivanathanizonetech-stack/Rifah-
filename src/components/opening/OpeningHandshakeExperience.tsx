@@ -9,6 +9,7 @@ import racLogoDefault from '@/assets/bg/rac-logo.webp';
 import { resolveBrandLogo } from '@/utils/assetResolver';
 import { ResponsivePicture } from '@/components/common/ResponsivePicture';
 import { IslamicLantern } from '@/components/common/IslamicLantern';
+import { GoldGlitterOverlay } from '@/components/common/GoldGlitterOverlay';
 
 interface OpeningHandshakeExperienceProps {
   onEnterConclave: () => void;
@@ -21,15 +22,6 @@ const STAGE_LABEL: Record<HandshakeStage, string> = {
   handshake: 'A Handshake of Brotherhood',
   transitioning: 'Welcome to RIFAH Annual Conclave 2027',
 };
-
-const PARTICLES = [
-  { id: 1, x: '16%', y: '28%', size: 4, delay: 0.2, dur: 5.5 },
-  { id: 2, x: '29%', y: '62%', size: 3, delay: 1.1, dur: 6.2 },
-  { id: 3, x: '44%', y: '22%', size: 5, delay: 0.6, dur: 4.9 },
-  { id: 4, x: '58%', y: '34%', size: 4, delay: 1.8, dur: 6.0 },
-  { id: 5, x: '72%', y: '56%', size: 3, delay: 0.4, dur: 5.2 },
-  { id: 6, x: '84%', y: '26%', size: 4, delay: 1.4, dur: 6.5 },
-];
 
 export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProps> = ({
   onEnterConclave,
@@ -150,42 +142,16 @@ export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProp
       <div className="absolute top-0 left-4 sm:left-14 z-10 opacity-85 pointer-events-none">
         <IslamicLantern chainLength={34} delay={0.2} />
       </div>
-      <div className="hidden sm:block absolute top-0 right-14 z-10 opacity-85 pointer-events-none">
+      <div className="absolute top-0 right-4 sm:right-14 z-10 opacity-85 pointer-events-none">
         <IslamicLantern chainLength={46} delay={1.3} />
       </div>
 
-      {/* Warm Ambient Dust Particles */}
-      <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden="true">
-        {PARTICLES.map((p) => (
-          <motion.span
-            key={p.id}
-            initial={{ opacity: 0.2, y: 10 }}
-            animate={{
-              opacity: [0.15, 0.72, 0.15],
-              y: [-14, 12, -14],
-            }}
-            transition={{
-              duration: p.dur,
-              repeat: Infinity,
-              delay: p.delay,
-              ease: 'easeInOut',
-            }}
-            style={{
-              left: p.x,
-              top: p.y,
-              width: p.size,
-              height: p.size,
-              backgroundColor: '#FFF9ED',
-              boxShadow: '0 0 10px 2px rgba(212, 175, 55, 0.65)',
-            }}
-            className="absolute rounded-full"
-          />
-        ))}
-      </div>
+      {/* Full-Page Falling Gold Glitter */}
+      <GoldGlitterOverlay className="absolute inset-0 z-20" />
 
-      {/* Shared Character Wrapper Placed Directly on the Courtyard Floor (No Card, No Border) */}
+      {/* Shared Character Wrapper Positioned on Red Carpet Below Entrance Sign */}
       <div
-        className="pointer-events-none absolute bottom-[16%] sm:bottom-[15%] md:bottom-[14%] left-1/2 -translate-x-1/2 z-20 w-[215px] sm:w-[300px] md:w-[350px] lg:w-[385px] aspect-[1086/1448]"
+        className="pointer-events-none absolute bottom-[16%] sm:bottom-[15%] md:bottom-[14.5%] left-1/2 -translate-x-1/2 z-20 w-[155px] sm:w-[195px] md:w-[225px] lg:w-[245px] aspect-[1086/1448]"
       >
         {/* Subtle Ground Contact Shadow on Courtyard Marble */}
         <div

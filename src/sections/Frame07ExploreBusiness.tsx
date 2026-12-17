@@ -1,16 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, MapPin } from 'lucide-react';
 import imgIndustrial from '@/assets/bg/trichy-industrial-hub.webp';
 import imgMsme from '@/assets/bg/trichy-msme-centre.webp';
 import imgWholesale from '@/assets/bg/trichy-wholesale-market.webp';
 import imgPark from '@/assets/bg/trichy-business-park.webp';
-import imgCoworking from '@/assets/bg/trichy-coworking-hub.webp';
-import bgFrame2Desktop from '@/assets/bg/frame_2.webp';
-import bgFrame2Mobile from '@/assets/bg/frame_2_mobile.webp';
+import bgFrame7Desktop from '@/assets/bg/frame_7.webp';
+import bgFrame7Mobile from '@/assets/bg/frame_mobile_7.png';
 import { SectionBackground } from '@/components/common/SectionBackground';
 import {
-  BusinessCategory,
   TRICHY_BUSINESS_LOCATIONS,
   TrichyBusinessLocation,
 } from '@/data/trichyBusinessData';
@@ -23,17 +21,7 @@ const BUSINESS_IMAGES: Record<TrichyBusinessLocation['imageKey'], string> = {
   msme: imgMsme,
   wholesale: imgWholesale,
   park: imgPark,
-  coworking: imgCoworking,
 };
-
-const CATEGORIES: Array<'All' | BusinessCategory> = [
-  'All',
-  'Industrial & Manufacturing',
-  'MSME & Associations',
-  'Wholesale & Commercial Markets',
-  'Business Parks',
-  'Startups & Coworking',
-];
 
 interface Frame07ExploreBusinessProps {
   onSelectLocationForMap: (locationId: string) => void;
@@ -42,13 +30,6 @@ interface Frame07ExploreBusinessProps {
 export const Frame07ExploreBusiness: React.FC<Frame07ExploreBusinessProps> = ({
   onSelectLocationForMap,
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState<'All' | BusinessCategory>('All');
-
-  const filteredLocations =
-    selectedCategory === 'All'
-      ? TRICHY_BUSINESS_LOCATIONS
-      : TRICHY_BUSINESS_LOCATIONS.filter((loc) => loc.category === selectedCategory);
-
   const handleInspectOnMap = (id: string) => {
     onSelectLocationForMap(id);
     document.getElementById('frame-08')?.scrollIntoView({ behavior: 'smooth' });
@@ -59,10 +40,10 @@ export const Frame07ExploreBusiness: React.FC<Frame07ExploreBusinessProps> = ({
       id="frame-07"
       className="relative py-20 sm:py-28 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
     >
-      <SectionBackground desktopSrc={bgFrame2Desktop} mobileSrc={bgFrame2Mobile} />
+      <SectionBackground desktopSrc={bgFrame7Desktop} mobileSrc={bgFrame7Mobile} fitClassName="object-fill" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-block text-xs font-bold uppercase tracking-[0.26em] text-[#C18A32]">
+          <span className="inline-block font-cormorant text-sm sm:text-base md:text-lg font-bold uppercase tracking-[0.26em] text-[#C18A32]">
             Entrepreneur&apos;s City Brief
           </span>
           <WordReveal
@@ -77,35 +58,14 @@ export const Frame07ExploreBusiness: React.FC<Frame07ExploreBusinessProps> = ({
           </p>
         </div>
 
-        {/* Category Filter Pills */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-          {CATEGORIES.map((category) => {
-            const active = selectedCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all cursor-pointer border ${
-                  active
-                    ? 'bg-[#382313] text-[#FFF9ED] border-[#382313] shadow-sm'
-                    : 'bg-[#FFF9ED] text-[#593719] border-[#C18A32]/40 hover:border-[#C18A32]'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
-
         {/* Location Cards Grid */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredLocations.map((loc, idx) => (
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {TRICHY_BUSINESS_LOCATIONS.map((loc, idx) => (
             <motion.article
               key={loc.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.55, delay: idx * 0.08 }}
               className="group rounded-2xl bg-[#FFF9ED] border border-[#C18A32]/40 hover:border-[#D4AF37] p-5 shadow-card hover:shadow-gold transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
             >

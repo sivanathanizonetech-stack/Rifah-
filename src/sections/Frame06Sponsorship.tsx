@@ -61,10 +61,10 @@ export const Frame06Sponsorship: React.FC = () => {
       id="frame-06"
       className="relative py-20 sm:py-28 bg-[#E8D3B1] bg-islamic-lattice overflow-hidden"
     >
-      <SectionBackground desktopSrc={bgFrame4Desktop} mobileSrc={bgFrame4Mobile} />
+      <SectionBackground desktopSrc={bgFrame4Desktop} mobileSrc={bgFrame4Mobile} fitClassName="object-fill" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-block text-xs font-bold uppercase tracking-[0.26em] text-[#C18A32]">
+          <span className="inline-block font-cormorant text-sm sm:text-base md:text-lg font-bold uppercase tracking-[0.26em] text-[#C18A32]">
             Partner With the Summit
           </span>
           <WordReveal

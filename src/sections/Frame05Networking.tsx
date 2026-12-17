@@ -18,30 +18,32 @@ export const Frame05Networking: React.FC = () => {
   return (
     <section
       id="frame-05"
-      className="relative py-20 sm:py-28 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
+      className="relative pt-28 pb-20 sm:py-28 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
     >
-      <SectionBackground desktopSrc={bgFrame5Desktop} mobileSrc={bgFrame5Mobile} />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <SectionBackground desktopSrc={bgFrame5Desktop} mobileSrc={bgFrame5Mobile} fitClassName="object-fill" />
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Narrative + 4 Networking Cards */}
           <div className="lg:col-span-6">
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.26em] text-[#C18A32]">
-              Connections &amp; Collaboration
-            </span>
-            <WordReveal
-              as="h2"
-              text="Business Networking"
-              highlightWords={['Networking']}
-              className="mt-2 font-cormorant text-4xl sm:text-5xl lg:text-6xl font-bold text-[#382313]"
-            />
-            <OrnamentalDivider className="my-5 !mx-0" width="md" />
+            <div className="text-center lg:text-left">
+              <span className="inline-block font-cormorant text-sm sm:text-base md:text-lg font-bold uppercase tracking-[0.26em] text-[#C18A32]">
+                Connections &amp; Collaboration
+              </span>
+              <WordReveal
+                as="h2"
+                text="Business Networking"
+                highlightWords={['Networking']}
+                className="mt-2 font-cormorant text-4xl sm:text-5xl lg:text-6xl font-bold text-[#382313]"
+              />
+              <OrnamentalDivider className="my-5 mx-auto lg:!mx-0" width="md" />
+            </div>
 
             <LineReveal
               lines={[
                 'Connect with entrepreneurs, traders and professionals.',
                 'Discover new opportunities, build meaningful partnerships and strengthen business relationships.',
               ]}
-              lineClassName="text-base sm:text-lg leading-relaxed text-[#593719] mb-1.5"
+              lineClassName="text-base sm:text-lg leading-relaxed text-[#593719] text-justify mb-1.5"
             />
 
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -67,7 +69,7 @@ export const Frame05Networking: React.FC = () => {
                     <h3 className="font-cormorant text-xl sm:text-2xl font-bold text-[#382313]">
                       {card.title}
                     </h3>
-                    <p className="mt-2 text-sm text-[#593719]/90 leading-relaxed">
+                    <p className="mt-2 text-sm text-[#593719]/90 leading-relaxed text-justify">
                       {card.description}
                     </p>
                   </motion.div>
