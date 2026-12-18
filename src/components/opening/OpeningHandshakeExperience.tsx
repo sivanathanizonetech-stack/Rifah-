@@ -11,6 +11,7 @@ import { GoldGlitterOverlay } from '@/components/common/GoldGlitterOverlay';
 
 interface OpeningHandshakeExperienceProps {
   onEnterConclave: () => void;
+  onStartAudio?: () => void;
 }
 
 type EntranceStage = 'idle' | 'zooming' | 'opening' | 'entering';
@@ -24,6 +25,7 @@ const STAGE_LABEL: Record<EntranceStage, string> = {
 
 export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProps> = ({
   onEnterConclave,
+  onStartAudio,
 }) => {
   const [stage, setStage] = useState<EntranceStage>('idle');
   const [hasStarted, setHasStarted] = useState(false);
@@ -81,6 +83,7 @@ export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProp
     if (!assetsReady || startedRef.current) return;
     startedRef.current = true;
     setHasStarted(true);
+    onStartAudio?.();
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {

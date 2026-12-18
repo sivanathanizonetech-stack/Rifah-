@@ -88,18 +88,27 @@ export const Frame11ThankYou: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center justify-center gap-5 sm:gap-12 rounded-2xl bg-white/80 backdrop-blur-[2px] border border-[#C18A32]/25 px-6 py-3 sm:px-10 sm:py-4 shadow-sm"
+            className="relative z-10 inline-flex items-center justify-center gap-5 sm:gap-12 px-4 py-2"
           >
+            {/* Soft White Radial Glow Behind Logos (No Box) */}
+            <div
+              className="pointer-events-none absolute -inset-x-10 -inset-y-5 -z-10"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0) 74%)',
+              }}
+              aria-hidden="true"
+            />
             <img
               src={rifahLogo}
               alt="RIFAH Chamber of Commerce and Industry"
-              className="h-14 sm:h-24 md:h-28 w-auto object-contain"
+              className="h-14 sm:h-24 md:h-28 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)]"
             />
             <span className="h-12 sm:h-20 w-px bg-[#C18A32]/50" />
             <img
               src={racLogo}
               alt="RAC — RIFAH Annual Conclave"
-              className="h-14 sm:h-24 md:h-28 w-auto object-contain"
+              className="h-14 sm:h-24 md:h-28 w-auto object-contain drop-shadow-[0_4px_14px_rgba(255,255,255,0.95)]"
             />
           </motion.div>
 

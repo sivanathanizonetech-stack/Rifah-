@@ -1,12 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { Calendar, Clock, MapPin } from 'lucide-react';
 import frame1Desktop from '@/assets/bg/frame_1.webp';
 import frame1Mobile from '@/assets/bg/frame_1_mobile.webp';
 import rifahLogoDefault from '@/assets/bg/rifah-logo.webp';
 import racLogoDefault from '@/assets/bg/rac-logo.webp';
 import { resolveBrandLogo } from '@/utils/assetResolver';
 import { EVENT_DETAILS } from '@/data/eventData';
+import { useCountdown } from '@/hooks/useCountdown';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
 import { IslamicLantern } from '@/components/common/IslamicLantern';
 import { WordReveal } from '@/components/animations/RevealText';
@@ -14,10 +15,7 @@ import { WordReveal } from '@/components/animations/RevealText';
 export const Frame01Hero: React.FC = () => {
   const rifahLogo = resolveBrandLogo('rifah-logo.png') ?? rifahLogoDefault;
   const racLogo = resolveBrandLogo('rac-logo') ?? racLogoDefault;
-
-  const scrollToAbout = () => {
-    document.getElementById('frame-02')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const countdown = useCountdown(EVENT_DETAILS.isoDate);
 
   return (
     <section
@@ -46,130 +44,115 @@ export const Frame01Hero: React.FC = () => {
       </div>
 
       {/* Hero Content Positioned Cleanly Inside the Arch */}
-      <div className="relative z-10 mx-auto w-full max-w-3xl px-5 sm:px-10">
-        <div className="relative mx-auto px-2 sm:px-6 pt-24 sm:pt-28 pb-4 text-center">
+      <div className="relative z-10 mx-auto w-full max-w-3xl px-6 sm:px-10">
+        <div className="relative mx-auto px-2 sm:px-6 pt-16 sm:pt-20 pb-8 text-center flex flex-col items-center">
 
-          {/* 1. Presenter Line */}
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="text-xs sm:text-base md:text-lg uppercase tracking-[0.26em] font-bold text-[#C18A32]"
-          >
-            {EVENT_DETAILS.presenter}
-          </motion.p>
-
-          {/* 2. Brand Logos Pair */}
+          {/* 1. Stacked Brand Logos with Soft White Radial Shadow (No Box) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 14 }}
+            initial={{ opacity: 0, scale: 0.94, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 inline-flex items-center justify-center gap-4 sm:gap-7 mt-2.5 sm:mt-3 mb-2.5 sm:mb-3 rounded-2xl bg-white/80 backdrop-blur-[2px] border border-[#C18A32]/25 px-5 py-2.5 sm:px-8 sm:py-3 shadow-sm"
+            transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex flex-col items-center gap-3 sm:gap-4"
           >
+            {/* Soft White Radial Glow Behind Logos */}
+            <div
+              className="pointer-events-none absolute -inset-x-10 -inset-y-5 -z-10"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0) 74%)',
+              }}
+              aria-hidden="true"
+            />
             <img
               src={rifahLogo}
               alt="RIFAH Chamber of Commerce and Industry"
-              className="h-11 sm:h-16 md:h-20 w-auto object-contain"
+              className="h-12 sm:h-16 md:h-18 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)]"
             />
-            <span className="h-9 sm:h-14 w-px bg-[#C18A32]/50" />
             <img
               src={racLogo}
               alt="RAC — RIFAH Annual Conclave"
-              className="h-11 sm:h-16 md:h-20 w-auto object-contain"
+              className="w-[220px] sm:w-[290px] md:w-[340px] h-auto object-contain drop-shadow-[0_4px_14px_rgba(255,255,255,0.95)]"
             />
           </motion.div>
 
-          {/* 3. Grand Title (Word-by-Word Reveal) */}
+          <OrnamentalDivider className="my-4 sm:my-5" width="md" />
+
+          {/* 2. Grand Title */}
           <WordReveal
             as="h1"
-            text={EVENT_DETAILS.eventName}
-            highlightWords={['2027']}
-            delay={0.55}
+            text="RIFAH ANNUAL CONCLAVE"
+            delay={0.45}
             immediate
-            className="mt-1.5 sm:mt-2 font-cormorant text-[28px] sm:text-5xl lg:text-6xl font-bold tracking-wide text-[#382313] leading-[1.06]"
+            className="font-playfair text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-wide text-[#2A180B] leading-[1.08]"
           />
 
-          {/* 4. Host & Chapters (Sequential One-by-One) */}
-          <div className="mt-5 space-y-1.5">
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
-              className="font-cormorant text-xl sm:text-2xl md:text-3xl font-bold tracking-wider uppercase text-[#593719]"
-            >
-              {EVENT_DETAILS.hostLine}
-            </motion.p>
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 1.12, ease: [0.22, 1, 0.36, 1] }}
-              className="font-playfair text-sm sm:text-base md:text-lg font-semibold tracking-[0.16em] uppercase text-[#C18A32]"
-            >
-              {EVENT_DETAILS.chapters}
-            </motion.p>
-          </div>
-
-          <OrnamentalDivider className="my-6" width="lg" />
-
-          {/* 5. Theme Banner */}
+          {/* 3. Date & Time */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 1.28, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-block rounded-full border border-[#C18A32]/55 bg-[#F8F0E3]/90 px-6 sm:px-9 py-2.5 shadow-sm"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-playfair font-semibold text-sm sm:text-lg md:text-xl text-[#2A180B]"
           >
-            <span className="font-cormorant text-sm sm:text-base md:text-lg font-bold tracking-[0.2em] uppercase text-[#593719]">
-              Theme: <span className="text-[#C18A32]">{EVENT_DETAILS.theme}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar className="w-4 h-4 text-[#8C5B19]" />
+              <span>{EVENT_DETAILS.dateLabel}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="w-4 h-4 text-[#8C5B19]" />
+              <span>9:00 AM Onwards</span>
             </span>
           </motion.div>
 
-          {/* 6. Main Tagline (Sequential One-by-One) */}
-          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 font-playfair italic text-lg sm:text-xl lg:text-2xl text-[#593719]">
-            {EVENT_DETAILS.taglines.map((line, i) => (
-              <React.Fragment key={line}>
-                <motion.span
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: 1.45 + i * 0.14,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  {line}
-                </motion.span>
-                {i < EVENT_DETAILS.taglines.length - 1 && (
-                  <motion.span
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 0.4, delay: 1.52 + i * 0.14 }}
-                    className="hidden sm:inline text-[#C18A32]"
-                    aria-hidden="true"
-                  >
-                    ·
-                  </motion.span>
-                )}
-              </React.Fragment>
-            ))}
-          </div>
+          <OrnamentalDivider className="my-3.5" width="sm" />
 
-          {/* 7. Scroll Invitation Cue */}
-          <motion.button
-            type="button"
-            onClick={scrollToAbout}
-            initial={{ opacity: 0, y: 10 }}
+          {/* 4. Live Conclave Countdown Timer (All Cards Styled Like the First Maroon Card) */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 1.9 }}
-            className="mt-8 inline-flex flex-col items-center gap-1.5 text-sm sm:text-base font-semibold uppercase tracking-[0.22em] text-[#593719] hover:text-[#C18A32] transition-colors cursor-pointer"
+            transition={{ duration: 0.55, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-md"
           >
-            <span>Explore the Invitation</span>
-            <motion.span
-              animate={{ y: [0, 5, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-            >
-              <ChevronDown className="w-4 h-4 text-[#C18A32]" />
-            </motion.span>
-          </motion.button>
+            <p className="text-[11px] uppercase tracking-[0.24em] font-bold text-[#382313] mb-2.5 text-center">
+              {countdown.hasStarted ? 'Conclave Day Has Arrived' : 'Countdown to the Conclave'}
+            </p>
+            <div className="grid grid-cols-4 gap-2 sm:gap-3">
+              {[
+                { label: 'Days', value: countdown.days },
+                { label: 'Hours', value: countdown.hours },
+                { label: 'Minutes', value: countdown.minutes },
+                { label: 'Seconds', value: countdown.seconds },
+              ].map((unit) => (
+                <div
+                  key={unit.label}
+                  className="rounded-xl py-2.5 px-1.5 text-center shadow-md border bg-[#5C170E] border-[#D4AF37]/80"
+                >
+                  <span className="block font-playfair text-2xl sm:text-3xl font-bold leading-none text-[#F5DC86]">
+                    {String(unit.value).padStart(2, '0')}
+                  </span>
+                  <span className="mt-1.5 block text-[10px] sm:text-[11px] font-semibold tracking-[0.08em] text-[#F8F0E3]">
+                    {unit.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* 5. Venue Details */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.98, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-4 flex items-center justify-center font-playfair font-semibold text-sm sm:text-lg md:text-xl text-[#2A180B]"
+          >
+            <span className="inline-flex items-center justify-center gap-1.5 text-center">
+              <MapPin className="w-4 h-4 shrink-0 text-[#8C5B19]" />
+              <span>
+                {EVENT_DETAILS.venueName}, {EVENT_DETAILS.venueLocality}
+              </span>
+            </span>
+          </motion.div>
+
+          <OrnamentalDivider className="mt-4 sm:mt-5" width="md" />
         </div>
       </div>
     </section>

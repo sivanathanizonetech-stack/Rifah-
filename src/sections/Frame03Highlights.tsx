@@ -7,7 +7,6 @@ import bgFrame3Mobile from '@/assets/bg/frame_3_mobile.webp';
 import kpiBatch from '@/assets/bg/kpi_batch.webp';
 import { SectionBackground } from '@/components/common/SectionBackground';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
-import { WordReveal } from '@/components/animations/RevealText';
 
 const STAT_ICONS = {
   users: Users,
@@ -66,7 +65,7 @@ const StatCard: React.FC<{ item: HighlightStat; index: number }> = ({ item, inde
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
       transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative mx-auto w-full max-w-[300px] lg:max-w-none pt-14 pb-7 px-6 text-center transition-transform duration-300 hover:-translate-y-1 flex flex-col items-center justify-between"
+      className="group relative mx-auto w-full max-w-[300px] lg:max-w-none pt-10 pb-5 px-3.5 sm:pt-14 sm:pb-7 sm:px-6 text-center transition-transform duration-300 hover:-translate-y-1 flex flex-col items-center justify-between"
     >
       {/* Scalloped Islamic Arch Badge Image (kpi_batch.webp) */}
       <img
@@ -82,23 +81,23 @@ const StatCard: React.FC<{ item: HighlightStat; index: number }> = ({ item, inde
         whileInView={{ scale: 1, opacity: 1 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.45, delay: 0.12 + index * 0.08 }}
-        className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-[#F8F0E3] border border-[#C18A32]/45 text-[#C18A32] shadow-sm group-hover:scale-105 transition-transform"
+        className="relative z-10 flex h-11 w-11 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#F8F0E3] border border-[#C18A32]/55 text-[#5C170E] sm:text-[#C18A32] shadow-sm group-hover:scale-105 transition-transform"
       >
-        <Icon className="w-7 h-7" />
+        <Icon className="w-5 h-5 sm:w-7 sm:h-7" />
       </motion.div>
 
       {/* Centered Count & Title */}
-      <div className="relative z-10 mt-4">
-        <p className="font-cormorant text-4xl sm:text-5xl font-bold text-[#C18A32] tracking-tight leading-none">
+      <div className="relative z-10 mt-3 sm:mt-4">
+        <p className="font-playfair sm:font-cormorant text-3xl sm:text-5xl font-extrabold sm:font-bold text-[#5C170E] sm:text-[#C18A32] tracking-tight leading-none">
           {item.targetNumber !== undefined ? `${count}${item.suffix ?? ''}` : item.displayLabel}
         </p>
-        <h3 className="mt-2 font-cormorant text-2xl sm:text-[26px] font-bold text-[#382313] leading-snug">
+        <h3 className="mt-1.5 sm:mt-2 font-playfair sm:font-cormorant text-base sm:text-[26px] font-bold text-[#382313] leading-snug">
           {item.title}
         </h3>
       </div>
 
       {/* Bottom Ornamental Divider */}
-      <div className="relative z-10 mt-5 w-full">
+      <div className="relative z-10 mt-3 sm:mt-5 w-full">
         <OrnamentalDivider width="sm" />
       </div>
     </motion.div>
@@ -118,29 +117,28 @@ export const Frame03Highlights: React.FC = () => {
             initial={{ opacity: 0, y: 8 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
-            className="inline-block font-cormorant text-sm sm:text-base md:text-lg font-bold uppercase tracking-[0.26em] text-[#593719]"
+            className="inline-block font-playfair sm:font-cormorant text-xs sm:text-base md:text-lg font-extrabold sm:font-bold uppercase tracking-[0.24em] text-[#382313] sm:text-[#5C170E]"
           >
             Scale &amp; Opportunities
           </motion.span>
-          <WordReveal
-            as="h2"
-            text="Conclave Highlights"
-            highlightWords={['Highlights']}
-            className="mt-2 font-cormorant text-4xl sm:text-5xl lg:text-6xl font-bold text-[#382313]"
-          />
-          <OrnamentalDivider className="my-5" width="md" />
-          <p className="text-sm sm:text-base text-[#593719] leading-relaxed">
+          <OrnamentalDivider className="my-2.5" width="sm" />
+          <h2 className="mt-1 font-playfair sm:font-cormorant text-4xl sm:text-5xl lg:text-6xl font-extrabold sm:font-bold leading-[1.06]">
+            <span className="block text-[#5C170E]">Conclave</span>
+            <span className="block text-[#B8781C] sm:text-[#C18A32]">Highlights</span>
+          </h2>
+          <OrnamentalDivider className="my-4" width="md" />
+          <p className="mx-auto max-w-md text-center text-sm sm:text-base font-bold sm:font-medium text-[#382313] leading-relaxed">
             A landmark gathering uniting industry leaders, exhibitors, and ethical enterprises in Tiruchirappalli.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-4 gap-6 sm:gap-7">
+        <div className="mt-10 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
           {CONCLAVE_HIGHLIGHTS.map((item, idx) => (
             <StatCard key={item.id} item={item} index={idx} />
           ))}
         </div>
 
-        <div className="mt-10 flex items-center justify-center gap-3 text-center text-xs sm:text-sm font-medium uppercase tracking-[0.22em] text-[#593719]">
+        <div className="mt-10 flex items-center justify-center gap-3 text-center text-xs sm:text-sm font-bold sm:font-medium uppercase tracking-[0.22em] text-[#382313] sm:text-[#593719]">
           <span className="hidden sm:inline-block h-px w-12 bg-[#C18A32]/55" />
           <span>Building Partnerships</span>
           <span className="text-[#C18A32]" aria-hidden="true">✦</span>
