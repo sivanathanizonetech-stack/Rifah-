@@ -8,7 +8,6 @@ import racLogoDefault from '@/assets/bg/rac-logo.webp';
 import { resolveBrandLogo } from '@/utils/assetResolver';
 import { EVENT_DETAILS } from '@/data/eventData';
 import { useCountdown } from '@/hooks/useCountdown';
-import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
 import { IslamicLantern } from '@/components/common/IslamicLantern';
 import { WordReveal } from '@/components/animations/RevealText';
 
@@ -75,15 +74,13 @@ export const Frame01Hero: React.FC = () => {
             />
           </motion.div>
 
-          <OrnamentalDivider className="my-4 sm:my-5" width="md" />
-
           {/* 2. Grand Title */}
           <WordReveal
             as="h1"
             text="RIFAH ANNUAL CONCLAVE"
             delay={0.45}
             immediate
-            className="font-playfair text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-wide text-[#2A180B] leading-[1.08]"
+            className="mt-5 font-playfair text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-wide text-[#2A180B] leading-[1.08]"
           />
 
           {/* 3. Date & Time */}
@@ -103,14 +100,12 @@ export const Frame01Hero: React.FC = () => {
             </span>
           </motion.div>
 
-          <OrnamentalDivider className="my-3.5" width="sm" />
-
           {/* 4. Live Conclave Countdown Timer (All Cards Styled Like the First Maroon Card) */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full max-w-md"
+            className="mt-4 w-full max-w-md"
           >
             <p className="text-[11px] uppercase tracking-[0.24em] font-bold text-[#382313] mb-2.5 text-center">
               {countdown.hasStarted ? 'Conclave Day Has Arrived' : 'Countdown to the Conclave'}
@@ -152,7 +147,7 @@ export const Frame01Hero: React.FC = () => {
             </span>
           </motion.div>
 
-          <OrnamentalDivider className="mt-4 sm:mt-5" width="md" />
+          
         </div>
       </div>
     </section>

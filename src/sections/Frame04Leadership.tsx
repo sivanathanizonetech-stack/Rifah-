@@ -14,15 +14,35 @@ import { SectionBackground } from '@/components/common/SectionBackground';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
 import { WordReveal } from '@/components/animations/RevealText';
 
+const PortraitSilverSheen: React.FC<{ delay?: number }> = ({ delay = 0 }) => (
+  <motion.div
+    initial={{ x: '-140%' }}
+    animate={{ x: '240%' }}
+    transition={{
+      duration: 1.25,
+      ease: [0.22, 1, 0.36, 1],
+      repeat: Infinity,
+      repeatDelay: 3.4,
+      delay,
+    }}
+    className="pointer-events-none absolute inset-y-0 left-0 z-[5] w-1/2 -skew-x-12"
+    style={{
+      background:
+        'linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.62) 50%, transparent 100%)',
+    }}
+    aria-hidden="true"
+  />
+);
+
 const ProfileArchCard: React.FC<{ person: PersonProfile; index: number }> = ({ person, index }) => {
   const portraitSrc = resolvePortrait(person.assetKey);
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.05 }}
-      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0, x: index % 2 === 0 ? -28 : 28, y: 16 }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.65, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
       className="group mx-auto w-full max-w-[260px] sm:max-w-none p-2 sm:p-3 flex flex-col items-center text-center"
     >
       {/* Ornate Islamic Filigree Portrait Frame (gust_frame.png) */}
@@ -53,6 +73,7 @@ const ProfileArchCard: React.FC<{ person: PersonProfile; index: number }> = ({ p
               </span>
             </div>
           )}
+          <PortraitSilverSheen delay={index * 0.4} />
         </div>
         <img
           src={gustFrame}
@@ -76,7 +97,6 @@ const ProfileArchCard: React.FC<{ person: PersonProfile; index: number }> = ({ p
         <p className="mt-1 text-sm sm:text-base font-semibold text-[#382313] leading-snug">
           {person.role}
         </p>
-        <OrnamentalDivider className="mt-2" width="sm" />
       </motion.div>
     </motion.article>
   );
@@ -90,15 +110,17 @@ const ProfileZigZagRow: React.FC<{ person: PersonProfile; index: number }> = ({
   const isReversed = index % 2 === 1;
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay: 0.05 }}
+    <article
       className={`flex items-center gap-4 sm:gap-8 ${isReversed ? 'flex-row-reverse' : 'flex-row'}`}
     >
-      {/* Framed Portrait */}
-      <div className="relative shrink-0 w-[40%] max-w-[180px] sm:w-[230px] sm:max-w-none aspect-[4/5] overflow-hidden">
+      {/* Framed Portrait (Zig-Zag Slide + Silver Sheen Sweep) */}
+      <motion.div
+        initial={{ opacity: 0, x: isReversed ? 38 : -38 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="relative shrink-0 w-[40%] max-w-[180px] sm:w-[230px] sm:max-w-none aspect-[4/5] overflow-hidden"
+      >
         <div className="absolute inset-x-3.5 inset-y-4 overflow-hidden bg-gradient-to-b from-[#E8D3B1] to-[#F8F0E3] flex items-center justify-center">
           {portraitSrc ? (
             <img
@@ -111,6 +133,7 @@ const ProfileZigZagRow: React.FC<{ person: PersonProfile; index: number }> = ({
               {person.initials}
             </span>
           )}
+          <PortraitSilverSheen delay={(index % 4) * 0.45} />
         </div>
         <img
           src={gustFrame}
@@ -118,10 +141,16 @@ const ProfileZigZagRow: React.FC<{ person: PersonProfile; index: number }> = ({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10 h-full w-full object-fill mix-blend-multiply"
         />
-      </div>
+      </motion.div>
 
-      {/* Highlighted Name & Bold Designation */}
-      <div className={`flex-1 min-w-0 ${isReversed ? 'text-right' : 'text-left'}`}>
+      {/* Highlighted Name & Bold Designation (Zig-Zag Slide from Opposite Side) */}
+      <motion.div
+        initial={{ opacity: 0, x: isReversed ? -38 : 38 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        className={`flex-1 min-w-0 ${isReversed ? 'text-right' : 'text-left'}`}
+      >
         <h4 className="font-cormorant text-xl sm:text-3xl lg:text-4xl font-bold text-[#5C170E] leading-tight drop-shadow-[0_2px_8px_rgba(193,138,50,0.22)]">
           {person.name}
         </h4>
@@ -134,8 +163,8 @@ const ProfileZigZagRow: React.FC<{ person: PersonProfile; index: number }> = ({
         <p className="mt-2.5 text-sm sm:text-base lg:text-lg font-semibold text-[#382313] leading-relaxed">
           {person.role}
         </p>
-      </div>
-    </motion.article>
+      </motion.div>
+    </article>
   );
 };
 
@@ -143,7 +172,7 @@ export const Frame04Leadership: React.FC = () => {
   return (
     <section
       id="frame-04"
-      className="relative pt-48 pb-48 sm:pt-28 sm:pb-36 bg-[#E8D3B1] bg-islamic-lattice-subtle overflow-hidden"
+      className="relative pt-28 pb-28 sm:pt-28 sm:pb-28 bg-[#E8D3B1] bg-islamic-lattice-subtle overflow-hidden"
     >
       <SectionBackground desktopSrc={bgFrame4Desktop} mobileSrc={bgFrame4Mobile} fitClassName="object-fill" />
       <div className="relative z-10 mx-auto max-w-7xl px-9 sm:px-6 lg:px-8">
@@ -161,11 +190,10 @@ export const Frame04Leadership: React.FC = () => {
         {/* Separate Leadership Section */}
         <div className="mt-12">
           <div className="text-center mb-7">
-            <h3 className="mt-1 font-playfair sm:font-cormorant text-4xl sm:text-5xl lg:text-6xl font-extrabold sm:font-bold leading-[1.06]">
-              <span className="block sm:inline text-[#5C170E]">RIFAH </span>
-              <span className="block sm:inline text-[#B8781C] sm:text-[#C18A32]">Leadership</span>
+            <h3 className="mt-2 inline-block rounded-md bg-gradient-to-r from-[#C18A32] via-[#F5DC86] to-[#C18A32] border border-[#C18A32] px-5 sm:px-8 py-1 font-playfair sm:font-cormorant text-xl sm:text-3xl lg:text-4xl font-extrabold sm:font-bold leading-tight text-[#5C170E] shadow-sm whitespace-nowrap">
+              RIFAH Leadership
             </h3>
-            <OrnamentalDivider className="mt-3" width="sm" />
+           
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
             {LEADERSHIP_PROFILES.map((person, idx) => (
@@ -177,11 +205,10 @@ export const Frame04Leadership: React.FC = () => {
         {/* Separate Trainers and Speakers Section */}
         <div className="mt-16">
           <div className="text-center mb-7">
-            <h3 className="mt-1 font-playfair sm:font-cormorant text-4xl sm:text-5xl lg:text-6xl font-extrabold sm:font-bold leading-[1.06]">
-              <span className="block sm:inline text-[#5C170E]">Trainers &amp; </span>
-              <span className="block sm:inline text-[#B8781C] sm:text-[#C18A32]">Speakers</span>
+            <h3 className="mt-2 inline-block rounded-md bg-gradient-to-r from-[#C18A32] via-[#F5DC86] to-[#C18A32] border border-[#C18A32] px-5 sm:px-8 py-1 font-playfair sm:font-cormorant text-xl sm:text-3xl lg:text-4xl font-extrabold sm:font-bold leading-tight text-[#5C170E] shadow-sm whitespace-nowrap">
+              Trainers &amp; Speakers
             </h3>
-            <OrnamentalDivider className="mt-3" width="sm" />
+            
           </div>
           <div className="max-w-4xl mx-auto space-y-7 sm:space-y-10">
             {SPEAKER_PROFILES.map((person, idx) => (
@@ -193,9 +220,8 @@ export const Frame04Leadership: React.FC = () => {
         {/* Separate Guests of Honour Section */}
         <div className="mt-16">
           <div className="text-center mb-7">
-            <h3 className="mt-1 font-playfair sm:font-cormorant text-4xl sm:text-5xl lg:text-6xl font-extrabold sm:font-bold leading-[1.06]">
-              <span className="block sm:inline text-[#5C170E]">Guests of </span>
-              <span className="block sm:inline text-[#B8781C] sm:text-[#C18A32]">Honour</span>
+            <h3 className="mt-2 inline-block rounded-md bg-gradient-to-r from-[#C18A32] via-[#F5DC86] to-[#C18A32] border border-[#C18A32] px-5 sm:px-8 py-1 font-playfair sm:font-cormorant text-xl sm:text-3xl lg:text-4xl font-extrabold sm:font-bold leading-tight text-[#5C170E] shadow-sm whitespace-nowrap">
+              Guests of Honour
             </h3>
             <OrnamentalDivider className="mt-3" width="sm" />
           </div>

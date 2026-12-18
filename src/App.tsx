@@ -10,7 +10,6 @@ import { Frame02About } from '@/sections/Frame02About';
 import { Frame03Highlights } from '@/sections/Frame03Highlights';
 import { Frame04Leadership } from '@/sections/Frame04Leadership';
 import { Frame04RecentEvents } from '@/sections/Frame04RecentEvents';
-import { Frame05Networking } from '@/sections/Frame05Networking';
 import { Frame06Sponsorship } from '@/sections/Frame06Sponsorship';
 import { Frame07ExploreBusiness } from '@/sections/Frame07ExploreBusiness';
 import { Frame08BusinessMap } from '@/sections/Frame08BusinessMap';
@@ -107,7 +106,6 @@ export function App() {
             <Frame03Highlights />
             <Frame04Leadership />
             <Frame04RecentEvents />
-            <Frame05Networking />
             <Frame06Sponsorship />
             <Frame07ExploreBusiness onSelectLocationForMap={setSelectedMapLocationId} />
             <Frame08BusinessMap externalSelectedId={selectedMapLocationId} />

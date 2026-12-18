@@ -119,7 +119,7 @@ export const Frame11ThankYou: React.FC = () => {
             transition={{ duration: 0.65, delay: 0.1 }}
             lang="ar"
             dir="rtl"
-            className="mt-5 font-arabic text-4xl sm:text-5xl lg:text-6xl font-bold text-[#C18A32] drop-shadow-[0_2px_10px_rgba(193,138,50,0.18)]"
+            className="mt-5 font-arabic text-4xl sm:text-5xl lg:text-6xl font-extrabold sm:font-bold leading-[1.06] text-[#5C170E] drop-shadow-[0_2px_10px_rgba(193,138,50,0.25)]"
           >
             جزاك الله خيراً
           </motion.p>
@@ -129,7 +129,7 @@ export const Frame11ThankYou: React.FC = () => {
             text="Thank You!"
             highlightWords={['You!']}
             immediate
-            className="mt-2 font-cormorant text-4xl sm:text-5xl lg:text-6xl font-bold text-[#382313]"
+            className="mt-1 font-playfair sm:font-cormorant text-4xl sm:text-5xl lg:text-6xl font-extrabold sm:font-bold leading-[1.06] text-[#5C170E] drop-shadow-[0_2px_10px_rgba(193,138,50,0.25)]"
           />
 
           <OrnamentalDivider className="my-6" width="md" />
@@ -158,6 +158,16 @@ export const Frame11ThankYou: React.FC = () => {
               <p className="mt-1 text-xs text-[#593719]/85">
                 Register for RAC 2027
               </p>
+
+              <a
+                href="https://rac27.rifah.co.in/registration"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5C170E] via-[#7A2014] to-[#5C170E] border border-[#D4AF37]/80 px-6 py-2 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#FFF9ED] shadow-md hover:brightness-110 transition-all"
+              >
+                <span>Register</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#F5DC86]" />
+              </a>
 
               {hasOfficialUrl && (
                 <a

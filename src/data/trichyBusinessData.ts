@@ -22,7 +22,6 @@ export interface TrichyBusinessLocation {
   lat: number;
   lng: number;
   googleMapsUrl: string;
-  accessNote: string;
 }
 
 export const TRICHY_BUSINESS_LOCATIONS: TrichyBusinessLocation[] = [
@@ -39,7 +38,7 @@ export const TRICHY_BUSINESS_LOCATIONS: TrichyBusinessLocation[] = [
     lng: 78.83,
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=10.79,78.83',
-    accessNote: 'Industrial estate zone along the Tiruchirappalli–Thanjavur highway corridor; individual private factories require prior business appointment.',
+    
   },
 
   {
@@ -55,7 +54,7 @@ export const TRICHY_BUSINESS_LOCATIONS: TrichyBusinessLocation[] = [
     lng: 78.75,
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=TIDITSSIA+Ariyamangalam+Tiruchirappalli',
-    accessNote: 'Central MSME association office inside the Ariyamangalam SIDCO Industrial Estate.',
+    
   },
   {
     id: 'gandhi-market-big-bazaar',
@@ -70,7 +69,6 @@ export const TRICHY_BUSINESS_LOCATIONS: TrichyBusinessLocation[] = [
     lng: 78.698,
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=10.8158,78.6980',
-    accessNote: 'Open public commercial & wholesale district in central Tiruchirappalli.',
   },
   {
     id: 'elcot-it-park-navalpattu',
@@ -85,7 +83,7 @@ export const TRICHY_BUSINESS_LOCATIONS: TrichyBusinessLocation[] = [
     lng: 78.7662,
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=10.7353,78.7662',
-    accessNote: 'Campus entry governed by SEZ security & prior company visitor pass.',
+    
   },
 
 ];

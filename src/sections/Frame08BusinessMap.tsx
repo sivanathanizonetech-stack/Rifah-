@@ -80,7 +80,7 @@ export const Frame08BusinessMap: React.FC<Frame08BusinessMapProps> = ({ external
             as="h2"
             text="Trichy Business Discovery Map"
             highlightWords={['Discovery', 'Map']}
-            className="mt-2 font-cormorant text-4xl sm:text-5xl lg:text-6xl font-bold text-[#382313]"
+            className="mt-1 font-playfair sm:font-cormorant text-4xl sm:text-5xl lg:text-6xl font-extrabold sm:font-bold leading-[1.06] text-[#5C170E] drop-shadow-[0_2px_10px_rgba(193,138,50,0.25)]"
           />
           <OrnamentalDivider className="my-5" width="md" />
           <p className="text-sm sm:text-base text-[#593719] leading-relaxed">
@@ -341,9 +341,7 @@ export const Frame08BusinessMap: React.FC<Frame08BusinessMapProps> = ({ external
                   <p className="mt-3 text-sm text-[#593719] leading-relaxed">
                     {selectedLocation.description}
                   </p>
-                  <p className="mt-3 rounded-xl bg-[#F8F0E3] border border-[#C18A32]/25 px-3.5 py-2.5 text-xs text-[#593719]/90 leading-relaxed">
-                    {selectedLocation.accessNote}
-                  </p>
+                 
                 </div>
               </div>
 

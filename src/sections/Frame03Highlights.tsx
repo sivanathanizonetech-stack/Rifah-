@@ -113,15 +113,7 @@ export const Frame03Highlights: React.FC = () => {
       <SectionBackground desktopSrc={bgFrame3Desktop} mobileSrc={bgFrame3Mobile} fitClassName="object-fill" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
-          <motion.span
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            className="inline-block font-playfair sm:font-cormorant text-xs sm:text-base md:text-lg font-extrabold sm:font-bold uppercase tracking-[0.24em] text-[#382313] sm:text-[#5C170E]"
-          >
-            Scale &amp; Opportunities
-          </motion.span>
-          <OrnamentalDivider className="my-2.5" width="sm" />
+         
           <h2 className="mt-1 font-playfair sm:font-cormorant text-4xl sm:text-5xl lg:text-6xl font-extrabold sm:font-bold leading-[1.06]">
             <span className="block text-[#5C170E]">Conclave</span>
             <span className="block text-[#B8781C] sm:text-[#C18A32]">Highlights</span>

@@ -3,11 +3,10 @@ import { motion } from 'framer-motion';
 import { Crown, Gem, ShieldCheck, Store, Flag, Tv } from 'lucide-react';
 import { SPONSORSHIP_TIERS, INDIVIDUAL_BOOKINGS } from '@/data/eventData';
 import kpi2Frame from '@/assets/bg/kpi_2.webp';
-import bgFrame4Desktop from '@/assets/bg/frame_4.webp';
-import bgFrame4Mobile from '@/assets/bg/frame_4_mobile.webp';
+import bgFrame5Desktop from '@/assets/bg/frame_5.webp';
+import bgFrame5Mobile from '@/assets/bg/frame_5_mobile.webp';
 import { SectionBackground } from '@/components/common/SectionBackground';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
-import { WordReveal } from '@/components/animations/RevealText';
 
 const TIER_ICONS = [Crown, Gem, ShieldCheck];
 const BOOKING_ICONS = [Store, Flag, Tv];
@@ -50,53 +49,88 @@ const AnimatedRupeePrice: React.FC<{ amount: number }> = ({ amount }) => {
   }, [amount, done]);
 
   return (
-    <span ref={ref} className="font-cormorant text-3xl sm:text-4xl font-bold text-[#C18A32]">
+    <span ref={ref} className="font-playfair sm:font-cormorant text-xs sm:text-base font-extrabold text-[#FFF9ED]">
       ₹{val.toLocaleString('en-IN')}
     </span>
   );
 };
 
 export const Frame06Sponsorship: React.FC = () => {
+  const unifiedCards = [
+    ...SPONSORSHIP_TIERS.map((tier, idx) => ({
+      kind: 'tier' as const,
+      id: tier.id,
+      badge: tier.badge,
+      title: tier.tier,
+      highlights: tier.highlights,
+      icon: TIER_ICONS[idx % TIER_ICONS.length],
+    })),
+    ...INDIVIDUAL_BOOKINGS.map((booking, idx) => ({
+      kind: 'booking' as const,
+      id: booking.id,
+      badge: booking.category,
+      title: booking.title,
+      description: booking.description,
+      prices: booking.prices,
+      icon: BOOKING_ICONS[idx % BOOKING_ICONS.length],
+    })),
+  ];
+
   return (
     <section
       id="frame-06"
-      className="relative pt-56 pb-56 sm:py-28 bg-[#E8D3B1] bg-islamic-lattice overflow-hidden"
+      className="relative pt-24 pb-24 sm:py-24 bg-[#E8D3B1] bg-islamic-lattice overflow-hidden"
     >
-      <SectionBackground desktopSrc={bgFrame4Desktop} mobileSrc={bgFrame4Mobile} fitClassName="object-fill" />
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-6 lg:px-8">
+      <SectionBackground desktopSrc={bgFrame5Desktop} mobileSrc={bgFrame5Mobile} fitClassName="object-fill" />
+      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-block font-cormorant text-xs sm:text-base md:text-lg font-bold uppercase tracking-[0.24em] text-[#C18A32]">
+          <span className="inline-block font-playfair sm:font-cormorant text-xs sm:text-base md:text-lg font-extrabold sm:font-bold uppercase tracking-[0.24em] text-[#382313] sm:text-[#5C170E]">
             Partner With the Summit
           </span>
-          <WordReveal
-            as="h2"
-            text="Sponsorship & Exhibition Opportunities"
-            highlightWords={['Sponsorship', 'Opportunities']}
-            className="mt-2 font-cormorant text-3xl sm:text-5xl lg:text-6xl font-bold text-[#382313]"
-          />
-          <OrnamentalDivider className="my-5" width="md" />
-          <p className="text-sm sm:text-base text-[#593719] leading-relaxed">
+          <OrnamentalDivider className="my-2.5" width="sm" />
+          <h2 className="mt-1 font-playfair sm:font-cormorant text-3xl sm:text-5xl lg:text-6xl font-extrabold sm:font-bold leading-[1.08] text-[#5C170E]">
+            <span className="block">Sponsorship &amp; Exhibition</span>
+            <span className="mt-2 inline-block rounded-md bg-gradient-to-r from-[#C18A32] via-[#F5DC86] to-[#C18A32] border border-[#C18A32] px-5 sm:px-8 py-1 text-[#5C170E] shadow-sm">
+              Opportunities
+            </span>
+          </h2>
+          <p className="mt-4 mx-auto max-w-xl text-xs sm:text-base font-medium text-[#382313] leading-relaxed">
             Position your enterprise before 700+ business participants, industry leaders, and regional decision-makers.
           </p>
         </div>
 
-        {/* Sponsorship Packages Framed with kpi_2.webp */}
-        <div className="mt-12">
-          <p className="text-center text-xs sm:text-sm font-bold uppercase tracking-[0.24em] text-[#593719] mb-8">
-            Sponsorship Packages
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {SPONSORSHIP_TIERS.map((tier, idx) => {
-              const Icon = TIER_ICONS[idx % TIER_ICONS.length];
+        {/* Staggered 2-Column Tree Alignment with Central Connector */}
+        <div className="relative mt-10 sm:mt-14">
+          {/* Central Vertical Maroon & Gold Connector Line */}
+          <div
+            className="pointer-events-none absolute left-1/2 top-16 bottom-16 -translate-x-1/2 w-[2px] bg-gradient-to-b from-[#5C170E]/40 via-[#C18A32] to-[#5C170E]/40"
+            aria-hidden="true"
+          />
+
+          <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-12 sm:gap-y-8 items-start">
+            {unifiedCards.map((card, idx) => {
+              const Icon = card.icon;
+              const isRightCol = idx % 2 === 1;
+
               return (
                 <motion.div
-                  key={tier.id}
-                  initial={{ opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  key={card.id}
+                  initial={{ opacity: 0, x: isRightCol ? 24 : -24, y: 14 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0 }}
                   viewport={{ once: true, amount: 0.05 }}
-                  transition={{ duration: 0.6, delay: idx * 0.12 }}
-                  className="group relative mx-auto w-full max-w-[300px] sm:max-w-[340px] md:max-w-none pt-14 pb-14 px-6 sm:pt-16 sm:pb-20 sm:px-11 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
+                  transition={{ duration: 0.6, delay: (idx % 2) * 0.1 }}
+                  className={`group relative w-full pt-9 pb-9 px-3.5 sm:pt-14 sm:pb-14 sm:px-9 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 ${
+                    isRightCol ? 'mt-8 sm:mt-14' : ''
+                  }`}
                 >
+                  {/* Connector Node Dot Toward Center Stem */}
+                  <span
+                    className={`pointer-events-none absolute top-1/2 -translate-y-1/2 z-20 h-3 w-3 sm:h-4 sm:w-4 rounded-full bg-[#F5DC86] border-2 border-[#5C170E] shadow-sm ${
+                      isRightCol ? '-left-[14px] sm:-left-[32px]' : '-right-[14px] sm:-right-[32px]'
+                    }`}
+                    aria-hidden="true"
+                  />
+
                   {/* Ornate Gold Arch Card Frame (kpi_2.webp) */}
                   <img
                     src={kpi2Frame}
@@ -106,92 +140,65 @@ export const Frame06Sponsorship: React.FC = () => {
                   />
 
                   <div className="relative z-10 text-center">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF9ED] border border-[#C18A32]/45 text-[#C18A32] shadow-sm">
-                      <Icon className="w-5 h-5" />
+                    {/* Bold Maroon Icon */}
+                    <div className="mx-auto flex h-9 w-9 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-[#FFF9ED] border-2 border-[#C18A32] text-[#5C170E] shadow-sm">
+                      <Icon className="w-4 h-4 sm:w-6 sm:h-6" strokeWidth={2.5} />
                     </div>
-                    <span className="mt-2.5 inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-[#C18A32]">
-                      {tier.badge}
-                    </span>
-                    <h3 className="mt-1.5 font-cormorant text-2xl sm:text-3xl font-bold text-[#382313]">
-                      {tier.tier}
-                    </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-[#593719]/90 leading-relaxed text-justify">
-                      {tier.description}
-                    </p>
-                  </div>
 
-                  <div className="relative z-10 mt-5 pt-4 border-t border-[#C18A32]/25 space-y-2">
-                    <ul className="space-y-1.5 text-left">
-                      {tier.highlights.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-xs text-[#593719] leading-snug">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C18A32]" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="pt-2 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-[#C18A32]">
-                      Package Details Upon Enquiry
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Individual Bookings & Venue Advertising Framed with kpi_2.webp */}
-        <div className="mt-14">
-          <p className="text-center text-xs sm:text-sm font-bold uppercase tracking-[0.24em] text-[#593719] mb-8">
-            Individual Bookings &amp; Venue Advertising
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {INDIVIDUAL_BOOKINGS.map((booking, idx) => {
-              const Icon = BOOKING_ICONS[idx % BOOKING_ICONS.length];
-              return (
-                <motion.div
-                  key={booking.id}
-                  initial={{ opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.05 }}
-                  transition={{ duration: 0.6, delay: idx * 0.12 }}
-                  className="group relative mx-auto w-full max-w-[300px] sm:max-w-[340px] md:max-w-none pt-14 pb-14 px-6 sm:pt-16 sm:pb-20 sm:px-11 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
-                >
-                  {/* Ornate Gold Arch Card Frame (kpi_2.webp) */}
-                  <img
-                    src={kpi2Frame}
-                    alt=""
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 h-full w-full object-fill mix-blend-multiply"
-                  />
-
-                  <div className="relative z-10 text-center">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF9ED] border border-[#C18A32]/45 text-[#C18A32] shadow-sm">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="mt-2.5 inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-[#C18A32]">
-                      {booking.category}
+                    {/* Maroon Category/Partner Pill */}
+                    <span className="mt-2 inline-block rounded-full bg-[#5C170E] px-2.5 sm:px-4 py-0.5 text-[8px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-[#FFF9ED] shadow-sm">
+                      {card.badge}
                     </span>
 
-                    <h3 className="mt-1.5 font-cormorant text-2xl sm:text-3xl font-bold text-[#382313]">
-                      {booking.title}
+                    <h3 className="mt-1.5 font-playfair sm:font-cormorant text-base sm:text-2xl lg:text-3xl font-extrabold sm:font-bold text-[#5C170E] leading-tight">
+                      {card.title}
                     </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-[#593719]/90 leading-relaxed text-justify">
-                      {booking.description}
-                    </p>
+
+                    <OrnamentalDivider className="my-1.5 sm:my-2.5" width="sm" />
+
+                    {card.kind === 'tier' ? (
+                      <ul className="mt-1.5 space-y-1 text-left">
+                        {card.highlights.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-1.5 text-[10px] sm:text-xs font-medium text-[#382313] leading-snug"
+                          >
+                            <span className="mt-1 h-1.5 w-1.5 shrink-0 rotate-45 bg-[#C18A32]" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="mt-1 text-[10px] sm:text-xs font-medium text-[#382313]/95 leading-snug sm:leading-relaxed text-center">
+                        {card.description}
+                      </p>
+                    )}
                   </div>
 
-                  <div className="relative z-10 mt-5 pt-4 border-t border-[#C18A32]/25 space-y-2.5">
-                    {booking.prices.map((price) => (
-                      <div
-                        key={price.label}
-                        className="flex items-center justify-between gap-2 rounded-full bg-[#F8F0E3]/45 border border-[#C18A32]/40 px-4 py-2 shadow-sm"
-                      >
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[#593719]">
-                          {price.label}
-                        </p>
-                        <AnimatedRupeePrice amount={price.amount} />
+                  <div className="relative z-10 mt-3 sm:mt-4">
+                    {card.kind === 'tier' ? (
+                      <div className="mx-auto w-fit rounded-full bg-gradient-to-r from-[#E8CA64] via-[#F5DC86] to-[#E8CA64] border border-[#C18A32] px-3 sm:px-5 py-1 text-center shadow-sm">
+                        <span className="block text-[8px] sm:text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#382313] leading-tight">
+                          Package Details Upon Enquiry
+                        </span>
                       </div>
-                    ))}
+                    ) : (
+                      <div className="space-y-1.5">
+                        {card.prices.map((price) => (
+                          <div
+                            key={price.label}
+                            className="flex items-center justify-between gap-1.5 rounded-full bg-[#F8F0E3]/70 border border-[#C18A32]/55 pl-2.5 pr-1 py-0.5 sm:pl-3.5 sm:pr-1.5 sm:py-1 shadow-sm"
+                          >
+                            <span className="text-[8px] sm:text-[11px] font-bold uppercase tracking-wider text-[#382313] truncate">
+                              {price.label}
+                            </span>
+                            <span className="shrink-0 rounded-full bg-[#5C170E] px-2 sm:px-3 py-0.5">
+                              <AnimatedRupeePrice amount={price.amount} />
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </motion.div>
               );
