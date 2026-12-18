@@ -38,7 +38,7 @@ export const Frame07ExploreBusiness: React.FC<Frame07ExploreBusinessProps> = ({
   return (
     <section
       id="frame-07"
-      className="relative py-20 sm:py-28 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
+      className="relative pt-44 pb-20 sm:pt-32 sm:pb-28 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
     >
       <SectionBackground desktopSrc={bgFrame7Desktop} mobileSrc={bgFrame7Mobile} fitClassName="object-fill" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

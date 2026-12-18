@@ -97,19 +97,19 @@ export const Frame10Sponsors: React.FC = () => {
   return (
     <section
       id="frame-10"
-      className="relative py-20 sm:py-28 bg-[#E8D3B1] bg-islamic-lattice overflow-hidden"
+      className="relative pt-56 pb-56 sm:py-28 bg-[#E8D3B1] bg-islamic-lattice overflow-hidden"
     >
       <SectionBackground desktopSrc={bgFrame4Desktop} mobileSrc={bgFrame4Mobile} fitClassName="object-fill" />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-7 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-block font-cormorant text-sm sm:text-base md:text-lg font-bold uppercase tracking-[0.26em] text-[#C18A32]">
+          <span className="inline-block font-cormorant text-xs sm:text-base md:text-lg font-bold uppercase tracking-[0.22em] text-[#C18A32]">
             Partnership &amp; Patronage Gallery
           </span>
           <WordReveal
             as="h2"
             text="Sponsors & Partners"
             highlightWords={['Sponsors', 'Partners']}
-            className="mt-2 font-cormorant text-4xl sm:text-5xl lg:text-6xl font-bold text-[#382313]"
+            className="mt-2 font-cormorant text-3xl sm:text-5xl lg:text-6xl font-bold text-[#382313]"
           />
           <OrnamentalDivider className="my-5" width="md" />
           <p className="text-sm sm:text-base text-[#593719] leading-relaxed">
@@ -120,11 +120,11 @@ export const Frame10Sponsors: React.FC = () => {
         {/* TITLE SPONSOR */}
         <div className="mt-12">
           <div className="flex items-center justify-center gap-3 mb-6">
-            <span className="h-px w-10 bg-[#C18A32]/65" />
-            <h3 className="font-cormorant text-xl sm:text-2xl font-bold uppercase tracking-[0.24em] text-[#593719]">
+            <span className="h-px w-10 shrink-0 bg-[#C18A32]/65" />
+            <h3 className="text-center font-cormorant text-xl sm:text-2xl font-bold uppercase tracking-[0.24em] text-[#593719]">
               Title Sponsor
             </h3>
-            <span className="h-px w-10 bg-[#C18A32]/65" />
+            <span className="h-px w-10 shrink-0 bg-[#C18A32]/65" />
           </div>
           <div className="max-w-lg mx-auto">
             <SponsorBoxCard sponsor={TITLE_SPONSOR} index={0} featured />
@@ -134,11 +134,11 @@ export const Frame10Sponsors: React.FC = () => {
         {/* CO-SPONSORS (Desktop: 3 columns, Mobile: 2 columns) */}
         <div className="mt-16">
           <div className="flex items-center justify-center gap-3 mb-6">
-            <span className="h-px w-10 bg-[#C18A32]/65" />
-            <h3 className="font-cormorant text-xl sm:text-2xl font-bold uppercase tracking-[0.24em] text-[#593719]">
+            <span className="h-px w-10 shrink-0 bg-[#C18A32]/65" />
+            <h3 className="text-center font-cormorant text-xl sm:text-2xl font-bold uppercase tracking-[0.24em] text-[#593719]">
               Co-Sponsors
             </h3>
-            <span className="h-px w-10 bg-[#C18A32]/65" />
+            <span className="h-px w-10 shrink-0 bg-[#C18A32]/65" />
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
             {CO_SPONSORS.map((sponsor, idx) => (
@@ -150,11 +150,11 @@ export const Frame10Sponsors: React.FC = () => {
         {/* ASSOCIATE SPONSORS (Centered last row on Desktop & Mobile) */}
         <div className="mt-16">
           <div className="flex items-center justify-center gap-3 mb-6">
-            <span className="h-px w-10 bg-[#C18A32]/65" />
-            <h3 className="font-cormorant text-xl sm:text-2xl font-bold uppercase tracking-[0.24em] text-[#593719]">
+            <span className="h-px w-10 shrink-0 bg-[#C18A32]/65" />
+            <h3 className="text-center font-cormorant text-xl sm:text-2xl font-bold uppercase tracking-[0.24em] text-[#593719]">
               Associate Sponsors
             </h3>
-            <span className="h-px w-10 bg-[#C18A32]/65" />
+            <span className="h-px w-10 shrink-0 bg-[#C18A32]/65" />
           </div>
           <div className="flex flex-wrap justify-center gap-3.5 sm:gap-5">
             {ASSOCIATE_SPONSORS.map((sponsor, idx) => (

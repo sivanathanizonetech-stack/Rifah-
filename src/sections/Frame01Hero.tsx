@@ -64,7 +64,7 @@ export const Frame01Hero: React.FC = () => {
             initial={{ opacity: 0, scale: 0.94, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex items-center justify-center gap-4 sm:gap-7 mt-2.5 sm:mt-3 mb-2.5 sm:mb-3"
+            className="relative z-10 inline-flex items-center justify-center gap-4 sm:gap-7 mt-2.5 sm:mt-3 mb-2.5 sm:mb-3 rounded-2xl bg-white/80 backdrop-blur-[2px] border border-[#C18A32]/25 px-5 py-2.5 sm:px-8 sm:py-3 shadow-sm"
           >
             <img
               src={rifahLogo}

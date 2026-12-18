@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, ExternalLink, Calendar, MapPin, ArrowUp } from 'lucide-react';
+import { ExternalLink, Calendar, MapPin, ArrowUp } from 'lucide-react';
 import thankYouDesktop from '@/assets/bg/thankyou-mosque-desktop.webp';
 import thankYouMobile from '@/assets/bg/thankyou-mosque-mobile.webp';
 import rifahLogoDefault from '@/assets/bg/rifah-logo.webp';
@@ -8,7 +8,7 @@ import racLogoDefault from '@/assets/bg/rac-logo.webp';
 import qrCodeImg from '@/assets/bg/qr-code.png';
 import { resolveBrandLogo } from '@/utils/assetResolver';
 import { EVENT_DETAILS } from '@/data/eventData';
-import { ResponsivePicture } from '@/components/common/ResponsivePicture';
+import { SectionBackground } from '@/components/common/SectionBackground';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
 import { IslamicLantern } from '@/components/common/IslamicLantern';
 import { WordReveal } from '@/components/animations/RevealText';
@@ -33,24 +33,23 @@ export const Frame11ThankYou: React.FC = () => {
   return (
     <footer
       id="frame-11"
-      className="relative py-20 sm:py-28 bg-[#DFC7A0] bg-islamic-lattice-subtle overflow-hidden"
+      className="relative pt-24 pb-2 sm:pt-28 sm:pb-3 bg-[#DFC7A0] bg-islamic-lattice-subtle overflow-hidden"
     >
-      {/* Background Architectural Twilight Mosque Scene */}
-      <div className="absolute inset-0 opacity-75 pointer-events-none">
-        <ResponsivePicture
-          desktopSrc={thankYouDesktop}
-          mobileSrc={thankYouMobile}
-          alt="Sandal and gold Islamic arch framing mosque skyline"
-          objectPosition="center center"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(223,199,160,0.42) 0%, rgba(232,211,177,0.24) 50%, rgba(56,35,19,0.2) 100%)',
-          }}
-        />
-      </div>
+      {/* Full-Fit Background Architectural Twilight Mosque Scene (No Zoom) */}
+      <SectionBackground
+        desktopSrc={thankYouDesktop}
+        mobileSrc={thankYouMobile}
+        fitClassName="object-fill"
+        opacityClassName="opacity-85"
+      />
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(223,199,160,0.32) 0%, rgba(232,211,177,0.18) 50%, rgba(56,35,19,0.16) 100%)',
+        }}
+        aria-hidden="true"
+      />
 
       {/* Sparing Golden Lanterns */}
       <div className="hidden sm:block absolute top-0 left-12 z-10 opacity-85 pointer-events-none">
@@ -81,7 +80,7 @@ export const Frame11ThankYou: React.FC = () => {
       </div>
 
       {/* Top-Centered Logos + Arabic Greeting + Thank You, then Left QR / Right Details */}
-      <div className="relative z-20 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-20 mx-auto max-w-5xl px-6 sm:px-10">
         {/* Top Center Header */}
         <div className="text-center">
           <motion.div
@@ -89,18 +88,18 @@ export const Frame11ThankYou: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.6 }}
-            className="flex items-center justify-center gap-7 sm:gap-12"
+            className="inline-flex items-center justify-center gap-5 sm:gap-12 rounded-2xl bg-white/80 backdrop-blur-[2px] border border-[#C18A32]/25 px-6 py-3 sm:px-10 sm:py-4 shadow-sm"
           >
             <img
               src={rifahLogo}
               alt="RIFAH Chamber of Commerce and Industry"
-              className="h-16 sm:h-24 md:h-28 w-auto object-contain"
+              className="h-14 sm:h-24 md:h-28 w-auto object-contain"
             />
-            <span className="h-14 sm:h-20 w-px bg-[#C18A32]/50" />
+            <span className="h-12 sm:h-20 w-px bg-[#C18A32]/50" />
             <img
               src={racLogo}
               alt="RAC — RIFAH Annual Conclave"
-              className="h-16 sm:h-24 md:h-28 w-auto object-contain"
+              className="h-14 sm:h-24 md:h-28 w-auto object-contain"
             />
           </motion.div>
 
@@ -137,20 +136,18 @@ export const Frame11ThankYou: React.FC = () => {
             transition={{ duration: 0.65, delay: 0.15 }}
             className="lg:col-span-5 flex flex-col items-center"
           >
-            <div className="w-full max-w-xs rounded-3xl bg-[#FFF9ED] border border-[#C18A32]/55 p-6 shadow-gold text-center">
-              <div className="mx-auto w-fit rounded-2xl bg-white p-3 border border-[#C18A32]/30 shadow-sm">
-                <img
-                  src={qrCodeImg}
-                  alt="QR Code for RIFAH Annual Conclave 2027 Event Details and Enquiries"
-                  className="h-44 w-44 object-contain"
-                />
-              </div>
+            <div className="w-full max-w-xs text-center">
+              <img
+                src={qrCodeImg}
+                alt="QR Code for RIFAH Annual Conclave 2027 Event Details and Enquiries"
+                className="mx-auto h-36 w-36 sm:h-44 sm:w-44 object-contain mix-blend-multiply"
+              />
 
               <p className="mt-4 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#382313]">
-                Scan for Event Details &amp; Enquiries
+                Scan for Participant registration
               </p>
               <p className="mt-1 text-xs text-[#593719]/85">
-                Official Digital Invitation · {EVENT_DETAILS.hostLine}
+                Register for RAC 2027
               </p>
 
               {hasOfficialUrl && (
@@ -202,26 +199,9 @@ export const Frame11ThankYou: React.FC = () => {
           </div>
         </div>
 
-        {/* Closing Metadata Footer */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-12 pt-5 border-t border-[#C18A32]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#593719]"
-        >
-          <span>
-            {EVENT_DETAILS.organiser} · {EVENT_DETAILS.chapters}
-          </span>
-          <span className="inline-flex items-center gap-1.5 text-[#C18A32] font-semibold">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{EVENT_DETAILS.presenter}</span>
-          </span>
-        </motion.div>
-
         {/* iZone Technologies Branding & Contact Footer */}
         <div
-          className="closing-izone-footer mt-6 rounded-2xl bg-[#FFF9ED]/85 backdrop-blur-sm border border-[#C18A32]/35 px-4 py-3 text-center shadow-sm"
+          className="closing-izone-footer mt-6 sm:mt-8 rounded-2xl bg-[#FFF9ED]/85 backdrop-blur-sm border border-[#C18A32]/35 px-4 py-3 text-center shadow-sm"
           aria-label="Branding and Contact"
         >
           <div className="closing-izone-footer-inner flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-[#593719]">

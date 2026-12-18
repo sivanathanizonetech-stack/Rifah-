@@ -21,9 +21,9 @@ const ProfileArchCard: React.FC<{ person: PersonProfile; index: number }> = ({ p
     <motion.article
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="group mx-auto w-full max-w-[235px] sm:max-w-none rounded-2xl bg-[#FFF9ED] border border-[#C18A32]/35 hover:border-[#D4AF37] p-3.5 sm:p-5 shadow-card hover:shadow-gold transition-all duration-300 flex flex-col items-center text-center"
+      className="group mx-auto w-full max-w-[260px] sm:max-w-none p-2 sm:p-3 flex flex-col items-center text-center"
     >
       {/* Ornate Islamic Filigree Portrait Frame (gust_frame.png) */}
       <motion.div
@@ -31,9 +31,9 @@ const ProfileArchCard: React.FC<{ person: PersonProfile; index: number }> = ({ p
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, amount: 0.05 }}
         transition={{ duration: 0.55, delay: 0.06 + index * 0.05, ease: [0.22, 1, 0.36, 1] }}
-        className="relative w-32 h-40 sm:w-40 sm:h-52 overflow-hidden rounded-lg bg-[#FFF9ED] shadow-sm"
+        className="relative w-44 h-56 sm:w-52 sm:h-64 overflow-hidden"
       >
-        <div className="absolute inset-x-3 inset-y-3.5 overflow-hidden bg-gradient-to-b from-[#E8D3B1] to-[#F8F0E3] flex flex-col items-center justify-center">
+        <div className="absolute inset-x-3.5 inset-y-4 overflow-hidden bg-gradient-to-b from-[#E8D3B1] to-[#F8F0E3] flex flex-col items-center justify-center">
           {portraitSrc ? (
             <img
               src={portraitSrc}
@@ -85,10 +85,10 @@ export const Frame04Leadership: React.FC = () => {
   return (
     <section
       id="frame-04"
-      className="relative pt-36 pb-20 sm:py-28 bg-[#E8D3B1] bg-islamic-lattice-subtle overflow-hidden"
+      className="relative pt-[340px] pb-[340px] sm:pt-28 sm:pb-36 bg-[#E8D3B1] bg-islamic-lattice-subtle overflow-hidden"
     >
       <SectionBackground desktopSrc={bgFrame4Desktop} mobileSrc={bgFrame4Mobile} fitClassName="object-fill" />
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-9 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
 
           <WordReveal

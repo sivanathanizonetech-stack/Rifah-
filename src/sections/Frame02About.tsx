@@ -75,14 +75,41 @@ export const Frame02About: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Intro -> Unified Growth-Graph Story Timeline -> Countdown */}
+          {/* Right Column: Countdown -> Intro -> Unified Growth-Graph Story Timeline */}
           <div className="lg:col-span-7 space-y-6">
-            {/* Intro Paragraph */}
+            {/* 1. Live Conclave Countdown Timer */}
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.24em] font-semibold text-[#593719] mb-2.5 text-center lg:text-left">
+                {countdown.hasStarted ? 'Conclave Day Has Arrived' : 'Countdown to the Conclave'}
+              </p>
+              <div className="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto lg:mx-0">
+                {[
+                  { label: 'Days', value: countdown.days },
+                  { label: 'Hours', value: countdown.hours },
+                  { label: 'Minutes', value: countdown.minutes },
+                  { label: 'Seconds', value: countdown.seconds },
+                ].map((unit) => (
+                  <div
+                    key={unit.label}
+                    className="rounded-xl bg-[#382313] text-[#FFF9ED] border border-[#D4AF37]/45 py-2.5 px-2 text-center shadow-sm"
+                  >
+                    <span className="block font-cormorant text-2xl sm:text-3xl font-bold text-[#E8CA64] leading-none">
+                      {String(unit.value).padStart(2, '0')}
+                    </span>
+                    <span className="mt-1 block text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#E8D3B1]">
+                      {unit.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 2. Intro Paragraph */}
             <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-[#593719] text-justify">
               RIFAH is a business network bringing together entrepreneurs, professionals and change-makers to encourage ethical business practices, networking, collaboration and inclusive growth.
             </p>
 
-            {/* Unified Ascending Growth-Graph Timeline with Integrated Core Focus Content */}
+            {/* 3. Unified Ascending Growth-Graph Timeline with Integrated Core Focus Content */}
             <div className="relative rounded-2xl bg-[#FFF9ED]/92 border border-[#C18A32]/45 p-4 sm:p-6 shadow-card overflow-hidden">
               {/* Subtle Rising Growth Bars & Upward Arrow Backdrop */}
               <svg
@@ -170,33 +197,6 @@ export const Frame02About: React.FC = () => {
                   </motion.li>
                 ))}
               </ol>
-            </div>
-
-            {/* 3. Live Conclave Countdown Timer (All Views) */}
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.24em] font-semibold text-[#593719] mb-2.5 text-center lg:text-left">
-                {countdown.hasStarted ? 'Conclave Day Has Arrived' : 'Countdown to the Conclave'}
-              </p>
-              <div className="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto lg:mx-0">
-                {[
-                  { label: 'Days', value: countdown.days },
-                  { label: 'Hours', value: countdown.hours },
-                  { label: 'Minutes', value: countdown.minutes },
-                  { label: 'Seconds', value: countdown.seconds },
-                ].map((unit) => (
-                  <div
-                    key={unit.label}
-                    className="rounded-xl bg-[#382313] text-[#FFF9ED] border border-[#D4AF37]/45 py-2.5 px-2 text-center shadow-sm"
-                  >
-                    <span className="block font-cormorant text-2xl sm:text-3xl font-bold text-[#E8CA64] leading-none">
-                      {String(unit.value).padStart(2, '0')}
-                    </span>
-                    <span className="mt-1 block text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#E8D3B1]">
-                      {unit.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
         </div>
