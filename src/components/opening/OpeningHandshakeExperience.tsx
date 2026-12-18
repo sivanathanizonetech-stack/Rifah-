@@ -113,7 +113,7 @@ export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProp
   const isDoorOpen = stage === 'opening' || stage === 'entering';
   const isEntering = stage === 'entering';
 
-  const bgScale = isEntering ? 2.55 : isDoorOpen ? 2.15 : isZooming ? 1.55 : 1.01;
+  const bgScale = isEntering ? 2.55 : isDoorOpen ? 2.15 : isZooming ? 1.55 : 1;
 
   return (
     <motion.section
@@ -134,7 +134,8 @@ export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProp
           mobileSrc={openingMobileBg}
           alt="RIFAH Annual Conclave 2027 illuminated grand entrance"
           loading="eager"
-          objectPosition="center center"
+          objectPosition="center top"
+          imgClassName="!object-fill md:!object-cover"
         />
 
         <div

@@ -9,6 +9,7 @@ import { resolveBrandLogo } from '@/utils/assetResolver';
 import { EVENT_DETAILS } from '@/data/eventData';
 import { useCountdown } from '@/hooks/useCountdown';
 import { IslamicLantern } from '@/components/common/IslamicLantern';
+import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
 import { WordReveal } from '@/components/animations/RevealText';
 
 export const Frame01Hero: React.FC = () => {
@@ -19,7 +20,7 @@ export const Frame01Hero: React.FC = () => {
   return (
     <section
       id="frame-01"
-      className="relative min-h-screen overflow-hidden bg-[#FBEBD0] py-8 sm:py-12 flex items-center"
+      className="relative min-h-screen overflow-hidden bg-[#FBEBD0] py-0 sm:py-12 flex items-center"
     >
       {/* Full-Size Contained Background Image Layer (No Zoom / No Crop / No Top Gap) */}
       <div className="absolute inset-0">
@@ -29,7 +30,7 @@ export const Frame01Hero: React.FC = () => {
             src={frame1Mobile}
             alt="RIFAH Annual Conclave 2027 Grand Islamic Summit Atrium"
             loading="eager"
-            className="h-full w-full object-contain object-top"
+            className="h-full w-full object-fill md:object-contain md:object-top"
           />
         </picture>
       </div>
@@ -43,15 +44,15 @@ export const Frame01Hero: React.FC = () => {
       </div>
 
       {/* Hero Content Positioned Cleanly Inside the Arch */}
-      <div className="relative z-10 mx-auto w-full max-w-3xl px-6 sm:px-10">
-        <div className="relative mx-auto px-2 sm:px-6 pt-16 sm:pt-20 pb-8 text-center flex flex-col items-center">
+      <div className="relative z-10 mx-auto w-full max-w-3xl px-8 sm:px-10">
+        <div className="relative mx-auto px-1 sm:px-6 pt-[72px] pb-[98px] sm:pt-20 sm:pb-8 text-center flex flex-col items-center">
 
           {/* 1. Stacked Brand Logos with Soft White Radial Shadow (No Box) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex flex-col items-center gap-3 sm:gap-4"
+            className="relative z-10 flex flex-col items-center gap-2 sm:gap-4"
           >
             {/* Soft White Radial Glow Behind Logos */}
             <div
@@ -65,12 +66,12 @@ export const Frame01Hero: React.FC = () => {
             <img
               src={rifahLogo}
               alt="RIFAH Chamber of Commerce and Industry"
-              className="h-12 sm:h-16 md:h-18 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)]"
+              className="h-11 sm:h-16 md:h-18 w-auto object-contain drop-shadow-[0_2px_10px_rgba(255,255,255,0.9)]"
             />
             <img
               src={racLogo}
               alt="RAC — RIFAH Annual Conclave"
-              className="w-[220px] sm:w-[290px] md:w-[340px] h-auto object-contain drop-shadow-[0_4px_14px_rgba(255,255,255,0.95)]"
+              className="w-[195px] sm:w-[290px] md:w-[340px] h-auto object-contain drop-shadow-[0_4px_14px_rgba(255,255,255,0.95)]"
             />
           </motion.div>
 
@@ -80,22 +81,25 @@ export const Frame01Hero: React.FC = () => {
             text="RIFAH ANNUAL CONCLAVE"
             delay={0.45}
             immediate
-            className="mt-5 font-playfair text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-wide text-[#2A180B] leading-[1.08]"
+            className="mt-3 sm:mt-5 font-playfair text-[26px] sm:text-5xl lg:text-6xl font-bold uppercase tracking-wide text-[#2A180B] leading-[1.08]"
           />
+
+          {/* Gold Ornamental Divider Under Title */}
+          <OrnamentalDivider className="my-2 sm:my-3 !max-w-[230px] sm:!max-w-[320px]" />
 
           {/* 3. Date & Time */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.72, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-playfair font-semibold text-sm sm:text-lg md:text-xl text-[#2A180B]"
+            className="mt-1 sm:mt-2 flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-0.5 sm:gap-y-1 font-playfair font-semibold text-[13px] sm:text-lg md:text-xl text-[#2A180B]"
           >
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="w-4 h-4 text-[#8C5B19]" />
+              <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8C5B19]" />
               <span>{EVENT_DETAILS.dateLabel}</span>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-[#8C5B19]" />
+              <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8C5B19]" />
               <span>9:00 AM Onwards</span>
             </span>
           </motion.div>
@@ -105,12 +109,12 @@ export const Frame01Hero: React.FC = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 w-full max-w-md"
+            className="mt-3 sm:mt-4 w-full max-w-[295px] sm:max-w-md"
           >
-            <p className="text-[11px] uppercase tracking-[0.24em] font-bold text-[#382313] mb-2.5 text-center">
+            <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.24em] font-bold text-[#382313] mb-2 sm:mb-2.5 text-center">
               {countdown.hasStarted ? 'Conclave Day Has Arrived' : 'Countdown to the Conclave'}
             </p>
-            <div className="grid grid-cols-4 gap-2 sm:gap-3">
+            <div className="grid grid-cols-4 gap-1.5 sm:gap-3">
               {[
                 { label: 'Days', value: countdown.days },
                 { label: 'Hours', value: countdown.hours },
@@ -119,12 +123,12 @@ export const Frame01Hero: React.FC = () => {
               ].map((unit) => (
                 <div
                   key={unit.label}
-                  className="rounded-xl py-2.5 px-1.5 text-center shadow-md border bg-[#5C170E] border-[#D4AF37]/80"
+                  className="rounded-lg sm:rounded-xl py-2 sm:py-2.5 px-1 sm:px-1.5 text-center shadow-md border bg-[#5C170E] border-[#D4AF37]/80"
                 >
-                  <span className="block font-playfair text-2xl sm:text-3xl font-bold leading-none text-[#F5DC86]">
+                  <span className="block font-playfair text-xl sm:text-3xl font-bold leading-none text-[#F5DC86]">
                     {String(unit.value).padStart(2, '0')}
                   </span>
-                  <span className="mt-1.5 block text-[10px] sm:text-[11px] font-semibold tracking-[0.08em] text-[#F8F0E3]">
+                  <span className="mt-1 sm:mt-1.5 block text-[9px] sm:text-[11px] font-semibold tracking-[0.06em] sm:tracking-[0.08em] text-[#F8F0E3]">
                     {unit.label}
                   </span>
                 </div>
@@ -137,10 +141,10 @@ export const Frame01Hero: React.FC = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.98, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 flex items-center justify-center font-playfair font-semibold text-sm sm:text-lg md:text-xl text-[#2A180B]"
+            className="mt-3 sm:mt-4 flex items-center justify-center font-playfair font-semibold text-[13px] sm:text-lg md:text-xl leading-snug text-[#2A180B]"
           >
             <span className="inline-flex items-center justify-center gap-1.5 text-center">
-              <MapPin className="w-4 h-4 shrink-0 text-[#8C5B19]" />
+              <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[#8C5B19]" />
               <span>
                 {EVENT_DETAILS.venueName}, {EVENT_DETAILS.venueLocality}
               </span>
