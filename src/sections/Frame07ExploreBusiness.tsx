@@ -6,7 +6,7 @@ import imgMsme from '@/assets/bg/trichy-msme-centre.webp';
 import imgWholesale from '@/assets/bg/trichy-wholesale-market.webp';
 import imgPark from '@/assets/bg/trichy-business-park.webp';
 import bgFrame7Desktop from '@/assets/bg/frame_7.webp';
-import bgFrame7Mobile from '@/assets/bg/frame_mobile_7.png';
+import bgFrame7Mobile from '@/assets/bg/frame_mobile_7.webp';
 import { SectionBackground } from '@/components/common/SectionBackground';
 import {
   TRICHY_BUSINESS_LOCATIONS,

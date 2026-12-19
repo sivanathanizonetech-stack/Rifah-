@@ -126,14 +126,33 @@ export const Frame01Hero: React.FC = () => {
                     delay: 0.95 + idx * 0.14,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="rounded-lg sm:rounded-xl py-2 sm:py-2.5 px-1 sm:px-1.5 text-center shadow-md border bg-[#5C170E] border-[#D4AF37]/80"
+                  className="relative rounded-lg sm:rounded-xl p-[2px] overflow-hidden shadow-md"
                 >
-                  <span className="block font-playfair text-xl sm:text-3xl font-bold leading-none text-[#F5DC86]">
-                    {String(unit.value).padStart(2, '0')}
-                  </span>
-                  <span className="mt-1 sm:mt-1.5 block text-[9px] sm:text-[11px] font-semibold tracking-[0.06em] sm:tracking-[0.08em] text-[#F8F0E3]">
-                    {unit.label}
-                  </span>
+                  {/* Rotating Mixed-Color Gradient Light Ring */}
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{
+                      duration: 4,
+                      repeat: Infinity,
+                      ease: 'linear',
+                      delay: idx * 0.35,
+                    }}
+                    className="pointer-events-none absolute -inset-[80%] z-0"
+                    style={{
+                      background:
+                        'conic-gradient(from 0deg, #5C170E 0deg, #C18A32 55deg, #FFF3B0 105deg, #D4AF37 155deg, #5C170E 220deg, #E8CA64 295deg, #5C170E 360deg)',
+                    }}
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative z-10 rounded-[16px] sm:rounded-[18px] py-2 sm:py-2.5 px-1 sm:px-1.5 text-center bg-[#5C170E]">
+                    <span className="block font-playfair text-xl sm:text-3xl font-bold leading-none text-[#F5DC86]">
+                      {String(unit.value).padStart(2, '0')}
+                    </span>
+                    <span className="mt-1 sm:mt-1.5 block text-[9px] sm:text-[11px] font-semibold tracking-[0.06em] sm:tracking-[0.08em] text-[#F8F0E3]">
+                      {unit.label}
+                    </span>
+                  </div>
                 </motion.div>
               ))}
             </div>

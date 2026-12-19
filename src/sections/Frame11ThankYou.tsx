@@ -157,7 +157,7 @@ export const Frame11ThankYou: React.FC = () => {
               </p>
 
               <a
-                href="https://rac27.rifah.co.in/registration"
+                href="https://rac27.rifahtrichy.org/registration"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5C170E] via-[#7A2014] to-[#5C170E] border border-[#D4AF37]/80 px-6 py-2 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#FFF9ED] shadow-md hover:brightness-110 transition-all"

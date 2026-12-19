@@ -2,14 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import racLogoBase from '@/assets/bg/rac-logo-base.webp';
 import racStar from '@/assets/bg/rac-star.webp';
-
-// Eagerly collect all project image assets to preload during the loader animation
-const ALL_ASSET_URLS = Object.values(
-  import.meta.glob('../../assets/**/*.{png,jpg,jpeg,webp,svg}', {
-    eager: true,
-    import: 'default',
-  }) as Record<string, string>
-);
+import openingDesktopBg from '@/assets/bg/opening-background-desktop.webp';
+import openingMobileBg from '@/assets/bg/opening-background-mobile.webp';
+import racLogo from '@/assets/bg/rac-logo.webp';
 
 interface RacLoaderProps {
   onComplete: () => void;
@@ -87,29 +82,30 @@ export const RacLoader: React.FC<RacLoaderProps> = ({ onComplete }) => {
       }
     };
 
-    // 1. Preload all image assets in the background
+    // 1. Preload the opening background image & logo during the loader animation
     let active = true;
-    const uniqueUrls = Array.from(new Set(ALL_ASSET_URLS));
-    if (uniqueUrls.length === 0) {
-      assetsDoneRef.current = true;
-    } else {
-      let settledCount = 0;
-      const onAssetSettled = () => {
-        if (!active) return;
-        settledCount += 1;
-        if (settledCount >= uniqueUrls.length) {
-          assetsDoneRef.current = true;
-          tryComplete();
-        }
-      };
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    const criticalUrls = [isMobile ? openingMobileBg : openingDesktopBg, racLogo];
+    let settledCount = 0;
 
-      uniqueUrls.forEach((url) => {
-        const img = new Image();
-        img.onload = onAssetSettled;
-        img.onerror = onAssetSettled;
-        img.src = url;
-      });
-    }
+    const onAssetSettled = () => {
+      if (!active) return;
+      settledCount += 1;
+      if (settledCount >= criticalUrls.length) {
+        assetsDoneRef.current = true;
+        tryComplete();
+      }
+    };
+
+    criticalUrls.forEach((url) => {
+      const img = new Image();
+      img.onload = onAssetSettled;
+      img.onerror = onAssetSettled;
+      img.src = url;
+      if (img.complete) {
+        onAssetSettled();
+      }
+    });
 
     // Safety cap so slow/broken network never blocks opening indefinitely
     const safetyTimer = window.setTimeout(() => {

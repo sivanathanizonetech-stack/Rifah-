@@ -8,6 +8,7 @@ import {
 } from '@/data/sponsorsData';
 import { resolveSponsorLogo } from '@/utils/assetResolver';
 import sponsorFrame from '@/assets/bg/sponsor_frame.webp';
+import coBatchFrame from '@/assets/bg/co_batch.webp';
 import bgFrame4Desktop from '@/assets/bg/frame_4.webp';
 import bgFrame4Mobile from '@/assets/bg/frame_4_mobile.webp';
 import { SectionBackground } from '@/components/common/SectionBackground';
@@ -18,7 +19,8 @@ const SponsorBoxCard: React.FC<{
   sponsor: SponsorEntry;
   index: number;
   featured?: boolean;
-}> = ({ sponsor, index, featured = false }) => {
+  frameSrc?: string;
+}> = ({ sponsor, index, featured = false, frameSrc = sponsorFrame }) => {
   const logoSrc = resolveSponsorLogo(sponsor.assetKey);
 
   return (
@@ -29,55 +31,49 @@ const SponsorBoxCard: React.FC<{
       transition={{ duration: 0.55, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
       className="group flex flex-col items-center text-center transition-transform duration-300 hover:-translate-y-1"
     >
-      {/* Ornate Gold Sponsor Frame Containing Only the Centered Logo */}
-      <div
-        className={`relative w-full overflow-hidden ${
-          featured ? 'aspect-[16/9]' : 'aspect-[16/10]'
-        }`}
-      >
-        <img
-          src={sponsorFrame}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-fill mix-blend-multiply"
-        />
-
-        <div
-          className={`absolute z-10 flex items-center justify-center overflow-hidden ${
-            featured
-              ? 'inset-x-10 inset-y-7 sm:inset-x-12 sm:inset-y-9'
-              : 'inset-x-5 inset-y-4 sm:inset-x-7 sm:inset-y-5'
-          }`}
-        >
-          {logoSrc ? (
+      {/* Ornate Gold Sponsor Frame (Omitted for Featured Title Sponsor) */}
+      {featured ? (
+        <div className="relative w-full flex items-center justify-center py-2">
+          {logoSrc && (
             <img
               src={logoSrc}
               alt={`${sponsor.name} Logo`}
-              className="h-[88%] w-[88%] object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+              className="w-full max-w-[340px] sm:max-w-[460px] h-auto object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-[1.03]"
             />
-          ) : (
-            /* Clean Emblem Seal Placeholder when original sponsor logo file is not yet placed in src/assets/sponsors/ */
-            <div className="flex flex-col items-center justify-center gap-1.5">
-              <div
-                className={`rounded-full border border-[#C18A32]/55 bg-[#FFF9ED] flex items-center justify-center shadow-inner ${
-                  featured ? 'w-16 h-16 sm:w-20 sm:h-20' : 'w-12 h-12 sm:w-14 sm:h-14'
-                }`}
-              >
-                <span
-                  className={`font-cormorant font-bold text-[#593719] tracking-wider ${
-                    featured ? 'text-2xl sm:text-3xl' : 'text-base sm:text-lg'
-                  }`}
-                >
-                  {sponsor.monogram}
-                </span>
-              </div>
-              <span className="text-[9px] uppercase tracking-[0.18em] text-[#C18A32]/85 font-semibold">
-                Official Logo Slot
-              </span>
-            </div>
           )}
         </div>
-      </div>
+      ) : (
+        <div className="relative w-full overflow-hidden aspect-[16/10]">
+          <img
+            src={frameSrc}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-fill mix-blend-multiply"
+          />
+
+          <div className="absolute z-10 flex items-center justify-center overflow-hidden inset-x-5 inset-y-4 sm:inset-x-7 sm:inset-y-5">
+            {logoSrc ? (
+              <img
+                src={logoSrc}
+                alt={`${sponsor.name} Logo`}
+                className="h-[88%] w-[88%] object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            ) : (
+              /* Clean Emblem Seal Placeholder when original sponsor logo file is not yet placed in src/assets/sponsors/ */
+              <div className="flex flex-col items-center justify-center gap-1.5">
+                <div className="rounded-full border border-[#C18A32]/55 bg-[#FFF9ED] flex items-center justify-center shadow-inner w-12 h-12 sm:w-14 sm:h-14">
+                  <span className="font-cormorant font-bold text-[#593719] tracking-wider text-base sm:text-lg">
+                    {sponsor.monogram}
+                  </span>
+                </div>
+                <span className="text-[9px] uppercase tracking-[0.18em] text-[#C18A32]/85 font-semibold">
+                  Official Logo Slot
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Company Name Cleanly Below the Frame (Never Overlaps Gold Finial) */}
       <div className="mt-2 w-full px-2">
@@ -138,9 +134,9 @@ export const Frame10Sponsors: React.FC = () => {
             </h3>
             <OrnamentalDivider className="mt-3" width="sm" />
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:max-w-4xl lg:mx-auto">
             {CO_SPONSORS.map((sponsor, idx) => (
-              <SponsorBoxCard key={sponsor.id} sponsor={sponsor} index={idx} />
+              <SponsorBoxCard key={sponsor.id} sponsor={sponsor} index={idx} frameSrc={coBatchFrame} />
             ))}
           </div>
         </div>
