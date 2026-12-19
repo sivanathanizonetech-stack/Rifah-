@@ -16,13 +16,6 @@ interface OpeningHandshakeExperienceProps {
 
 type EntranceStage = 'idle' | 'zooming' | 'opening' | 'entering';
 
-const STAGE_LABEL: Record<EntranceStage, string> = {
-  idle: 'Welcome to RIFAH Annual Conclave 2027',
-  zooming: 'Approaching the Grand Entrance',
-  opening: 'Opening the Main Doors',
-  entering: 'Welcome to RIFAH Annual Conclave 2027',
-};
-
 export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProps> = ({
   onEnterConclave,
   onStartAudio,
@@ -158,10 +151,10 @@ export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProp
               isEntering
                 ? { opacity: 0.75, scale: 1.35 }
                 : isDoorOpen
-                ? { opacity: 0.6, scale: 1.05 }
-                : isZooming
-                ? { opacity: 0.3, scale: 0.95 }
-                : { opacity: 0, scale: 0.85 }
+                  ? { opacity: 0.6, scale: 1.05 }
+                  : isZooming
+                    ? { opacity: 0.3, scale: 0.95 }
+                    : { opacity: 0, scale: 0.85 }
             }
             transition={{ duration: 0.85, ease: 'easeOut' }}
             className="absolute -inset-4 rounded-full blur-xl"
@@ -180,8 +173,8 @@ export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProp
                 isDoorOpen
                   ? { x: '-96%', rotateY: 56, opacity: 0.92 }
                   : isZooming
-                  ? { x: '-6%', rotateY: 6, opacity: 0.65 }
-                  : { x: '0%', rotateY: 0, opacity: 0 }
+                    ? { x: '-6%', rotateY: 6, opacity: 0.65 }
+                    : { x: '0%', rotateY: 0, opacity: 0 }
               }
               transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformOrigin: 'left center' }}
@@ -197,8 +190,8 @@ export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProp
                 isDoorOpen
                   ? { x: '96%', rotateY: -56, opacity: 0.92 }
                   : isZooming
-                  ? { x: '6%', rotateY: -6, opacity: 0.65 }
-                  : { x: '0%', rotateY: 0, opacity: 0 }
+                    ? { x: '6%', rotateY: -6, opacity: 0.65 }
+                    : { x: '0%', rotateY: 0, opacity: 0 }
               }
               transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformOrigin: 'right center' }}
@@ -282,32 +275,27 @@ export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProp
         </p>
 
         <div className="mt-4 flex flex-col items-center">
-          {!hasStarted ? (
-            <motion.button
-              type="button"
-              onClick={handleOpenInvitation}
-              disabled={!assetsReady || hasStarted}
-              whileHover={assetsReady ? { scale: 1.03 } : undefined}
-              whileTap={assetsReady ? { scale: 0.98 } : undefined}
-              className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#C18A32] via-[#D4AF37] to-[#C18A32] px-7 sm:px-9 py-3 sm:py-3.5 text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#382313] shadow-[0_10px_28px_rgba(56,35,19,0.45)] border border-[#FFF9ED]/60 transition-shadow hover:shadow-[0_12px_34px_rgba(212,175,55,0.5)] cursor-pointer disabled:opacity-60"
+
+          <motion.button
+            type="button"
+            onClick={handleOpenInvitation}
+            disabled={!assetsReady || hasStarted}
+            whileHover={assetsReady ? { scale: 1.03 } : undefined}
+            whileTap={assetsReady ? { scale: 0.98 } : undefined}
+            className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#C18A32] via-[#D4AF37] to-[#C18A32] px-7 sm:px-9 py-3 sm:py-3.5 text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#382313] shadow-[0_10px_28px_rgba(56,35,19,0.45)] border border-[#FFF9ED]/60 transition-shadow hover:shadow-[0_12px_34px_rgba(212,175,55,0.5)] cursor-pointer disabled:opacity-60"
+          >
+            <span>Open Invitation</span>
+            <motion.span
+              animate={{ x: [0, 4, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+              aria-hidden="true"
             >
-              <span>Open Invitation</span>
-              <motion.span
-                animate={{ x: [0, 4, 0] }}
-                transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-                aria-hidden="true"
-              >
-                <ArrowRight className="w-4 h-4 text-[#382313]" />
-              </motion.span>
-            </motion.button>
-          ) : (
-            <div className="inline-flex items-center gap-3 rounded-full bg-[#382313]/80 backdrop-blur-md px-4 py-1.5 border border-[#D4AF37]/45">
-              <span className="h-2 w-2 rounded-full bg-[#D4AF37] animate-pulse" aria-hidden="true" />
-              <span className="text-[11px] sm:text-xs tracking-[0.18em] uppercase text-[#F8F0E3]">
-                {STAGE_LABEL[stage]}
-              </span>
-            </div>
-          )}
+              <ArrowRight className="w-4 h-4 text-[#382313]" />
+            </motion.span>
+          </motion.button>
+
+
+
         </div>
       </div>
     </motion.section>
