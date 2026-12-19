@@ -125,7 +125,7 @@ export const Frame09VenueGuide: React.FC = () => {
               </p>
 
               <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F8F0E3] border border-[#C18A32]/35 text-[#C18A32]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F8F0E3] border border-[#C18A32]/35 text-[#382313]">
                   <Plane className="w-4 h-4" />
                 </div>
                 <div>
@@ -139,7 +139,7 @@ export const Frame09VenueGuide: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F8F0E3] border border-[#C18A32]/35 text-[#C18A32]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F8F0E3] border border-[#C18A32]/35 text-[#382313]">
                   <CarFront className="w-4 h-4" />
                 </div>
                 <div>
@@ -153,7 +153,7 @@ export const Frame09VenueGuide: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3 pt-3 border-t border-[#C18A32]/20">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F8F0E3] border border-[#C18A32]/35 text-[#C18A32]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F8F0E3] border border-[#C18A32]/35 text-[#382313]">
                   <Info className="w-4 h-4" />
                 </div>
                 <div>

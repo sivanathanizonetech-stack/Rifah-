@@ -9,7 +9,6 @@ import qrCodeImg from '@/assets/bg/qr-code.png';
 import { resolveBrandLogo } from '@/utils/assetResolver';
 import { EVENT_DETAILS } from '@/data/eventData';
 import { SectionBackground } from '@/components/common/SectionBackground';
-import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
 import { IslamicLantern } from '@/components/common/IslamicLantern';
 import { WordReveal } from '@/components/animations/RevealText';
 
@@ -131,8 +130,6 @@ export const Frame11ThankYou: React.FC = () => {
             immediate
             className="mt-1 font-playfair sm:font-cormorant text-4xl sm:text-5xl lg:text-6xl font-extrabold sm:font-bold leading-[1.06] text-[#5C170E] drop-shadow-[0_2px_10px_rgba(193,138,50,0.25)]"
           />
-
-          <OrnamentalDivider className="my-6" width="md" />
         </div>
 
         {/* Left: QR Code | Right: Appreciation Message, Taglines & Event Details */}
@@ -187,7 +184,7 @@ export const Frame11ThankYou: React.FC = () => {
               onClick={scrollToTop}
               className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#C18A32]/55 bg-[#FFF9ED] hover:bg-[#F8F0E3] px-5 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#593719] hover:text-[#C18A32] shadow-sm transition-colors cursor-pointer"
             >
-              <ArrowUp className="w-3.5 h-3.5 text-[#C18A32]" />
+              <ArrowUp className="w-3.5 h-3.5 text-[#382313]" />
               <span>Back to Top</span>
             </button>
           </motion.div>
@@ -205,11 +202,11 @@ export const Frame11ThankYou: React.FC = () => {
 
             <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF9ED] border border-[#C18A32]/45 px-4 py-2 text-xs sm:text-sm font-medium text-[#382313] shadow-sm">
-                <Calendar className="w-4 h-4 text-[#C18A32]" />
+                <Calendar className="w-4 h-4 text-[#382313]" />
                 <span>{EVENT_DETAILS.dateLabel}</span>
               </div>
               <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF9ED] border border-[#C18A32]/45 px-4 py-2 text-xs sm:text-sm font-medium text-[#382313] shadow-sm">
-                <MapPin className="w-4 h-4 text-[#C18A32]" />
+                <MapPin className="w-4 h-4 text-[#382313]" />
                 <span>
                   {EVENT_DETAILS.venueName}, {EVENT_DETAILS.venueLocality}
                 </span>

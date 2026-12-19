@@ -123,7 +123,7 @@ export const Frame08BusinessMap: React.FC<Frame08BusinessMapProps> = ({ external
           <div className="h-full rounded-3xl bg-[#F8F0E3] border border-[#C18A32]/55 shadow-gold-lg p-3 sm:p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between px-2 pb-3 border-b border-[#C18A32]/25">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#593719]">
-                <Compass className="w-4 h-4 text-[#C18A32]" />
+                <Compass className="w-4 h-4 text-[#382313]" />
                 <span>Tiruchirappalli Business Corridor</span>
               </div>
               <span className="text-[11px] font-medium text-[#C18A32]">
@@ -335,7 +335,7 @@ export const Frame08BusinessMap: React.FC<Frame08BusinessMapProps> = ({ external
                     {selectedLocation.name}
                   </h3>
                   <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-[#C18A32]">
-                    <MapPin className="w-3.5 h-3.5 shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 shrink-0 text-[#382313]" />
                     <span>{selectedLocation.area}</span>
                   </p>
                   <p className="mt-3 text-sm text-[#593719] leading-relaxed">

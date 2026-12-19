@@ -210,9 +210,18 @@ export const Frame04Leadership: React.FC = () => {
             </h3>
             
           </div>
-          <div className="max-w-4xl mx-auto space-y-7 sm:space-y-10">
+          {/* Mobile / Tablet: Zig-Zag Rows */}
+          <div className="lg:hidden max-w-4xl mx-auto space-y-7 sm:space-y-10">
             {SPEAKER_PROFILES.map((person, idx) => (
               <ProfileZigZagRow key={person.id} person={person} index={idx} />
+            ))}
+          </div>
+          {/* Desktop: 4-Column Top-View Grid */}
+          <div className="hidden lg:flex lg:flex-wrap lg:justify-center gap-6 max-w-6xl mx-auto">
+            {SPEAKER_PROFILES.map((person, idx) => (
+              <div key={person.id} className="w-[calc(25%-1.125rem)]">
+                <ProfileArchCard person={person} index={idx} />
+              </div>
             ))}
           </div>
         </div>
@@ -225,9 +234,18 @@ export const Frame04Leadership: React.FC = () => {
             </h3>
             <OrnamentalDivider className="mt-3" width="sm" />
           </div>
-          <div className="max-w-4xl mx-auto space-y-7 sm:space-y-10">
+          {/* Mobile / Tablet: Zig-Zag Rows */}
+          <div className="lg:hidden max-w-4xl mx-auto space-y-7 sm:space-y-10">
             {GUEST_PROFILES.map((person, idx) => (
               <ProfileZigZagRow key={person.id} person={person} index={idx} />
+            ))}
+          </div>
+          {/* Desktop: 4-Column Top-View Grid (2nd row centered) */}
+          <div className="hidden lg:flex lg:flex-wrap lg:justify-center gap-6 max-w-6xl mx-auto">
+            {GUEST_PROFILES.map((person, idx) => (
+              <div key={person.id} className="w-[calc(25%-1.125rem)]">
+                <ProfileArchCard person={person} index={idx} />
+              </div>
             ))}
           </div>
         </div>

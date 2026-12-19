@@ -59,15 +59,15 @@ export const Frame04RecentEvents: React.FC = () => {
 
                 <div className="mt-4 space-y-2 text-xs sm:text-sm text-[#593719]">
                   <p className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 shrink-0 text-[#C18A32]" />
+                    <Calendar className="w-4 h-4 shrink-0 text-[#382313]" />
                     <span>{ev.dateLabel}</span>
                   </p>
                   <p className="flex items-center gap-2">
-                    <Clock className="w-4 h-4 shrink-0 text-[#C18A32]" />
+                    <Clock className="w-4 h-4 shrink-0 text-[#382313]" />
                     <span>{ev.timeLabel}</span>
                   </p>
                   <p className="flex items-start gap-2">
-                    <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-[#C18A32]" />
+                    <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-[#382313]" />
                     <span className="leading-snug">{ev.venue}</span>
                   </p>
                 </div>

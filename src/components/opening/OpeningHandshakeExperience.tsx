@@ -151,24 +151,23 @@ export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProp
           className="pointer-events-none absolute top-[47.5%] md:top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[26vw] max-w-[140px] md:w-[13.5vw] md:max-w-[190px] h-[17.5vh] md:h-[19vh] [perspective:900px]"
           aria-hidden="true"
         >
-          {/* Radiant Warm Interior Portal Glow Revealed as Doors Open */}
+          {/* Soft Warm Interior Portal Glow Revealed as Doors Open */}
           <motion.div
             initial={{ opacity: 0, scale: 0.85 }}
             animate={
               isEntering
-                ? { opacity: 1, scale: 1.45 }
+                ? { opacity: 0.75, scale: 1.35 }
                 : isDoorOpen
-                ? { opacity: 0.95, scale: 1.1 }
+                ? { opacity: 0.6, scale: 1.05 }
                 : isZooming
-                ? { opacity: 0.45, scale: 0.95 }
+                ? { opacity: 0.3, scale: 0.95 }
                 : { opacity: 0, scale: 0.85 }
             }
             transition={{ duration: 0.85, ease: 'easeOut' }}
-            className="absolute inset-0 rounded-t-sm"
+            className="absolute -inset-4 rounded-full blur-xl"
             style={{
               background:
-                'radial-gradient(circle at 50% 48%, rgba(255,252,240,0.98) 0%, rgba(248,225,155,0.82) 48%, rgba(212,175,55,0.25) 82%, transparent 100%)',
-              boxShadow: isDoorOpen ? '0 0 42px 14px rgba(255, 240, 185, 0.72)' : 'none',
+                'radial-gradient(ellipse at 50% 50%, rgba(255,252,240,0.75) 0%, rgba(248,225,155,0.4) 42%, transparent 72%)',
             }}
           />
 

@@ -60,7 +60,7 @@ export const Frame05Networking: React.FC = () => {
                     className="group rounded-2xl bg-[#FFF9ED] border border-[#C18A32]/35 hover:border-[#C18A32] p-5 shadow-card transition-all duration-300 hover:-translate-y-0.5"
                   >
                     <div className="flex items-center justify-between mb-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8F0E3] border border-[#C18A32]/35 text-[#C18A32] group-hover:bg-[#C18A32] group-hover:text-[#FFF9ED] transition-colors">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8F0E3] border border-[#C18A32]/35 text-[#382313] group-hover:bg-[#382313] group-hover:text-[#FFF9ED] transition-colors">
                         <Icon className="w-5 h-5" />
                       </div>
                       <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C18A32]">

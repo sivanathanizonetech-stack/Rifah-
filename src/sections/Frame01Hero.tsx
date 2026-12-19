@@ -30,7 +30,7 @@ export const Frame01Hero: React.FC = () => {
             src={frame1Mobile}
             alt="RIFAH Annual Conclave 2027 Grand Islamic Summit Atrium"
             loading="eager"
-            className="h-full w-full object-fill md:object-contain md:object-top"
+            className="h-full w-full object-fill"
           />
         </picture>
       </div>
@@ -44,7 +44,7 @@ export const Frame01Hero: React.FC = () => {
       </div>
 
       {/* Hero Content Positioned Cleanly Inside the Arch */}
-      <div className="relative z-10 mx-auto w-full max-w-3xl px-8 sm:px-10">
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-8 sm:px-10">
         <div className="relative mx-auto px-1 sm:px-6 pt-[72px] pb-[98px] sm:pt-20 sm:pb-8 text-center flex flex-col items-center">
 
           {/* 1. Stacked Brand Logos with Soft White Radial Shadow (No Box) */}
@@ -89,40 +89,43 @@ export const Frame01Hero: React.FC = () => {
 
           {/* 3. Date & Time */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.72, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-1 sm:mt-2 flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-0.5 sm:gap-y-1 font-playfair font-semibold text-[13px] sm:text-lg md:text-xl text-[#2A180B]"
+            transition={{ duration: 0.6, delay: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-1.5 sm:mt-2.5 flex flex-wrap items-center justify-center gap-x-3.5 sm:gap-x-5 gap-y-1.5 sm:gap-y-2 font-playfair font-semibold text-[15px] sm:text-xl md:text-2xl text-[#2A180B]"
           >
-            <span className="inline-flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8C5B19]" />
+            <span className="inline-flex items-center gap-2">
+              <span className="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-[#5C170E] via-[#7A2014] to-[#5C170E] border border-[#D4AF37]/75 shadow-[0_2px_8px_rgba(92,23,14,0.28)]">
+                <Calendar className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F5DC86]" />
+              </span>
               <span>{EVENT_DETAILS.dateLabel}</span>
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#8C5B19]" />
+            <span className="inline-flex items-center gap-2">
+              <span className="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-[#5C170E] via-[#7A2014] to-[#5C170E] border border-[#D4AF37]/75 shadow-[0_2px_8px_rgba(92,23,14,0.28)]">
+                <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F5DC86]" />
+              </span>
               <span>9:00 AM Onwards</span>
             </span>
           </motion.div>
 
-          {/* 4. Live Conclave Countdown Timer (All Cards Styled Like the First Maroon Card) */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-3 sm:mt-4 w-full max-w-[295px] sm:max-w-md"
-          >
-            <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.24em] font-bold text-[#382313] mb-2 sm:mb-2.5 text-center">
-              {countdown.hasStarted ? 'Conclave Day Has Arrived' : 'Countdown to the Conclave'}
-            </p>
+          {/* 4. Live Conclave Countdown Timer (Sequential Upward Reveal: Days -> Hours -> Minutes -> Seconds) */}
+          <div className="mt-4 sm:mt-5 w-full max-w-[295px] sm:max-w-md">
             <div className="grid grid-cols-4 gap-1.5 sm:gap-3">
               {[
                 { label: 'Days', value: countdown.days },
                 { label: 'Hours', value: countdown.hours },
                 { label: 'Minutes', value: countdown.minutes },
                 { label: 'Seconds', value: countdown.seconds },
-              ].map((unit) => (
-                <div
+              ].map((unit, idx) => (
+                <motion.div
                   key={unit.label}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.95 + idx * 0.14,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="rounded-lg sm:rounded-xl py-2 sm:py-2.5 px-1 sm:px-1.5 text-center shadow-md border bg-[#5C170E] border-[#D4AF37]/80"
                 >
                   <span className="block font-playfair text-xl sm:text-3xl font-bold leading-none text-[#F5DC86]">
@@ -131,27 +134,31 @@ export const Frame01Hero: React.FC = () => {
                   <span className="mt-1 sm:mt-1.5 block text-[9px] sm:text-[11px] font-semibold tracking-[0.06em] sm:tracking-[0.08em] text-[#F8F0E3]">
                     {unit.label}
                   </span>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* 5. Venue Details */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.98, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-3 sm:mt-4 flex items-center justify-center font-playfair font-semibold text-[13px] sm:text-lg md:text-xl leading-snug text-[#2A180B]"
+            transition={{ duration: 0.6, delay: 1.48, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-3.5 sm:mt-10 md:mt-12 flex items-center justify-center font-playfair font-semibold text-[15px] sm:text-xl md:text-2xl leading-snug text-[#2A180B]"
           >
-            <span className="inline-flex items-center justify-center gap-1.5 text-center">
-              <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 text-[#8C5B19]" />
-              <span>
-                {EVENT_DETAILS.venueName}, {EVENT_DETAILS.venueLocality}
+            <div className="inline-flex items-start sm:items-center justify-center gap-2 text-center">
+              <span className="mt-0.5 sm:mt-0 inline-flex items-center justify-center shrink-0 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-[#5C170E] via-[#7A2014] to-[#5C170E] border border-[#D4AF37]/75 shadow-[0_2px_8px_rgba(92,23,14,0.28)]">
+                <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F5DC86]" />
               </span>
-            </span>
+              <span className="sm:whitespace-nowrap">
+                {EVENT_DETAILS.venueName},
+                <br className="sm:hidden" />{' '}
+                {EVENT_DETAILS.venueLocality}
+              </span>
+            </div>
           </motion.div>
 
-          
+
         </div>
       </div>
     </section>

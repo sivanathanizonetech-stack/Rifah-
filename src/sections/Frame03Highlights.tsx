@@ -114,9 +114,13 @@ export const Frame03Highlights: React.FC = () => {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto">
          
-          <h2 className="mt-1 font-playfair sm:font-cormorant text-4xl sm:text-5xl lg:text-6xl font-extrabold sm:font-bold leading-[1.06]">
-            <span className="block text-[#5C170E]">Conclave</span>
-            <span className="block text-[#B8781C] sm:text-[#C18A32]">Highlights</span>
+          <h2 className="mt-1 font-playfair font-bold leading-[1.08]">
+            <span className="block text-[34px] sm:text-[46px] lg:text-[52px] text-[#5C170E]">
+              Conclave
+            </span>
+            <span className="block pb-1 text-[42px] sm:text-[56px] lg:text-[64px] bg-gradient-to-b from-[#E5B43B] via-[#C68617] to-[#985E08] bg-clip-text text-transparent">
+              Highlights
+            </span>
           </h2>
           <OrnamentalDivider className="my-4" width="md" />
           <p className="mx-auto max-w-md text-center text-sm sm:text-base font-bold sm:font-medium text-[#382313] leading-relaxed">

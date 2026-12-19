@@ -166,7 +166,7 @@ export const Frame07ExploreBusiness: React.FC<Frame07ExploreBusinessProps> = ({
                     onClick={() => handleInspectOnMap(loc.id)}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#382313] hover:text-[#C18A32] transition-colors cursor-pointer"
                   >
-                    <MapPin className="w-3.5 h-3.5 text-[#C18A32]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#382313]" />
                     <span>View on Map</span>
                   </button>
                   <a
