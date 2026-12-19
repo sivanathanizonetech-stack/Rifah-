@@ -10,7 +10,7 @@ import { resolveSponsorLogo } from '@/utils/assetResolver';
 import sponsorFrame from '@/assets/bg/sponsor_frame.webp';
 import coBatchFrame from '@/assets/bg/co_batch.webp';
 import bgFrame4Desktop from '@/assets/bg/frame_4.webp';
-import bgFrame4Mobile from '@/assets/bg/frame_4_mobile.webp';
+import bgFrame10Mobile from '@/assets/bg/frame_mobile_10.webp';
 import { SectionBackground } from '@/components/common/SectionBackground';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
 import { WordReveal } from '@/components/animations/RevealText';
@@ -78,9 +78,8 @@ const SponsorBoxCard: React.FC<{
       {/* Company Name Cleanly Below the Frame (Never Overlaps Gold Finial) */}
       <div className="mt-2 w-full px-2">
         <h4
-          className={`font-cormorant font-bold tracking-wide text-[#382313] leading-snug ${
-            featured ? 'text-xl sm:text-2xl' : 'text-sm sm:text-lg'
-          }`}
+          className={`font-cormorant font-bold tracking-wide text-[#382313] leading-snug ${featured ? 'text-xl sm:text-2xl' : 'text-sm sm:text-lg'
+            }`}
         >
           {sponsor.name}
         </h4>
@@ -95,12 +94,10 @@ export const Frame10Sponsors: React.FC = () => {
       id="frame-10"
       className="relative pt-24 pb-24 sm:py-24 bg-[#E8D3B1] bg-islamic-lattice overflow-hidden"
     >
-      <SectionBackground desktopSrc={bgFrame4Desktop} mobileSrc={bgFrame4Mobile} fitClassName="object-fill" />
+      <SectionBackground desktopSrc={bgFrame4Desktop} mobileSrc={bgFrame10Mobile} fitClassName="object-fill" />
       <div className="relative z-10 mx-auto max-w-7xl px-7 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-block font-cormorant text-xs sm:text-base md:text-lg font-bold uppercase tracking-[0.22em] text-[#C18A32]">
-            Partnership &amp; Patronage Gallery
-          </span>
+
           <WordReveal
             as="h2"
             text="Sponsors & Partners"

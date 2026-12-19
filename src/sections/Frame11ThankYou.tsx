@@ -1,12 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Calendar, MapPin, ArrowUp } from 'lucide-react';
+import { ExternalLink, Calendar, MapPin } from 'lucide-react';
 import thankYouDesktop from '@/assets/bg/thankyou-mosque-desktop.webp';
 import thankYouMobile from '@/assets/bg/thankyou-mosque-mobile.webp';
-import rifahLogoDefault from '@/assets/bg/rifah-logo.webp';
-import racLogoDefault from '@/assets/bg/rac-logo.webp';
 import qrCodeImg from '@/assets/bg/qr-code.png';
-import { resolveBrandLogo } from '@/utils/assetResolver';
 import { EVENT_DETAILS } from '@/data/eventData';
 import { SectionBackground } from '@/components/common/SectionBackground';
 import { IslamicLantern } from '@/components/common/IslamicLantern';
@@ -20,26 +17,20 @@ const CLOSING_SPARKLES = [
 ];
 
 export const Frame11ThankYou: React.FC = () => {
-  const rifahLogo = resolveBrandLogo('rifah-logo.png') ?? rifahLogoDefault;
-  const racLogo = resolveBrandLogo('rac-logo') ?? racLogoDefault;
   const configuredUrl = EVENT_DETAILS.officialDestinationUrl;
   const hasOfficialUrl = Boolean(configuredUrl);
-
-  const scrollToTop = () => {
-    document.getElementById('frame-01')?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <footer
       id="frame-11"
-      className="relative pt-24 pb-2 sm:pt-28 sm:pb-3 bg-[#DFC7A0] bg-islamic-lattice-subtle overflow-hidden"
+      className="relative pt-24 pb-2 sm:pt-28 sm:pb-3 sm:min-h-screen sm:flex sm:flex-col sm:justify-between bg-[#DFC7A0] bg-islamic-lattice-subtle overflow-hidden"
     >
       {/* Full-Fit Background Architectural Twilight Mosque Scene (No Zoom) */}
       <SectionBackground
         desktopSrc={thankYouDesktop}
         mobileSrc={thankYouMobile}
         fitClassName="object-fill"
-        opacityClassName="opacity-85"
+        opacityClassName="opacity-100"
       />
       <div
         className="pointer-events-none absolute inset-0"
@@ -90,7 +81,7 @@ export const Frame11ThankYou: React.FC = () => {
             className="relative z-10 inline-flex items-center justify-center gap-5 sm:gap-12 px-4 py-2"
           >
             {/* Soft White Radial Glow Behind Logos (No Box) */}
-            <div
+            {/* <div
               className="pointer-events-none absolute -inset-x-10 -inset-y-5 -z-10"
               style={{
                 background:
@@ -108,7 +99,7 @@ export const Frame11ThankYou: React.FC = () => {
               src={racLogo}
               alt="RAC — RIFAH Annual Conclave"
               className="h-14 sm:h-24 md:h-28 w-auto object-contain drop-shadow-[0_4px_14px_rgba(255,255,255,0.95)]"
-            />
+            /> */}
           </motion.div>
 
           <motion.p
@@ -142,29 +133,46 @@ export const Frame11ThankYou: React.FC = () => {
             transition={{ duration: 0.65, delay: 0.15 }}
             className="lg:col-span-5 flex flex-col items-center"
           >
-            <div className="w-full max-w-xs text-center">
+            <div className="w-full max-w-xs mt-[-20px] text-center">
+              <p className="mt-4 text-xs pb-4 sm:text-sm font-bold uppercase tracking-[0.18em] text-[#382313]">
+                Scan for Participant registration
+              </p>
               <img
                 src={qrCodeImg}
                 alt="QR Code for RIFAH Annual Conclave 2027 Event Details and Enquiries"
                 className="mx-auto h-36 w-36 sm:h-44 sm:w-44 object-contain mix-blend-multiply"
               />
 
-              <p className="mt-4 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#382313]">
-                Scan for Participant registration
-              </p>
-              <p className="mt-1 text-xs text-[#593719]/85">
-                Register for RAC 2027
-              </p>
 
-              <a
-                href="https://rac27.rifahtrichy.org/registration"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5C170E] via-[#7A2014] to-[#5C170E] border border-[#D4AF37]/80 px-6 py-2 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#FFF9ED] shadow-md hover:brightness-110 transition-all"
+
+              <motion.div
+                animate={{ scale: [1, 1.03, 1] }}
+                transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.96 }}
+                className="relative mt-4 inline-flex items-center justify-center rounded-full p-[5px] overflow-hidden shadow-[0_0_20px_rgba(212,175,55,0.5),0_6px_16px_rgba(92,23,14,0.35)]"
               >
-                <span>Register</span>
-                <ExternalLink className="w-3.5 h-3.5 text-[#F5DC86]" />
-              </a>
+                {/* Rotating Conic-Gradient Light Ring */}
+                <motion.span
+                  aria-hidden="true"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 3.2, repeat: Infinity, ease: 'linear' }}
+                  className="pointer-events-none absolute -inset-[100%]"
+                  style={{
+                    background:
+                      'conic-gradient(rgb(92, 23, 14) 0deg, rgb(193, 138, 50) 55deg, rgb(255, 243, 176) 105deg, rgb(212, 175, 55) 155deg, rgb(92, 23, 14) 220deg, rgb(232, 202, 100) 295deg, rgb(92, 23, 14) 360deg)',
+                  }}
+                />
+                <a
+                  href="https://rac27.rifahtrichy.org/registration"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative z-10 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5C170E] via-[#7A2014] to-[#5C170E] px-7 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#FFF9ED] hover:brightness-110 transition-all"
+                >
+                  <span>Register</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-[#F5DC86]" />
+                </a>
+              </motion.div>
 
               {hasOfficialUrl && (
                 <a
@@ -178,27 +186,34 @@ export const Frame11ThankYou: React.FC = () => {
                 </a>
               )}
             </div>
-
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#C18A32]/55 bg-[#FFF9ED] hover:bg-[#F8F0E3] px-5 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#593719] hover:text-[#C18A32] shadow-sm transition-colors cursor-pointer"
-            >
-              <ArrowUp className="w-3.5 h-3.5 text-[#382313]" />
-              <span>Back to Top</span>
-            </button>
           </motion.div>
 
-          {/* Right Column: Message, Taglines & Event Details */}
+          {/* Right Column: Explore Our Sites & Event Details */}
           <div className="lg:col-span-7 text-center lg:text-left">
-            <p className="mx-auto lg:mx-0 max-w-xl text-base sm:text-lg text-[#593719] leading-relaxed">
-              We sincerely appreciate your support and participation in the{' '}
-              <span className="font-semibold text-[#382313]">{EVENT_DETAILS.eventName}</span>.
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#382313]">
+              Explore Our Sites
             </p>
 
-            <p className="mt-3 font-playfair italic text-base sm:text-xl text-[#C18A32]">
-              {EVENT_DETAILS.taglines.join(' · ')}
-            </p>
+            <div className="mt-3.5 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <a
+                href="https://rifah.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5C170E] via-[#7A2014] to-[#5C170E] border border-[#D4AF37]/80 px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#FFF9ED] shadow-md hover:brightness-110 transition-all"
+              >
+                <span>Our Zonal</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#F5DC86]" />
+              </a>
+              <a
+                href="https://www.rifahtrichy.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5C170E] via-[#7A2014] to-[#5C170E] border border-[#D4AF37]/80 px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#FFF9ED] shadow-md hover:brightness-110 transition-all"
+              >
+                <span>Trichy</span>
+                <ExternalLink className="w-3.5 h-3.5 text-[#F5DC86]" />
+              </a>
+            </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF9ED] border border-[#C18A32]/45 px-4 py-2 text-xs sm:text-sm font-medium text-[#382313] shadow-sm">
@@ -214,10 +229,12 @@ export const Frame11ThankYou: React.FC = () => {
             </div>
           </div>
         </div>
+      </div>
 
-        {/* iZone Technologies Branding & Contact Footer */}
+      {/* iZone Technologies Branding & Contact Footer (Pinned to Bottom on Desktop) */}
+      <div className="relative z-20 mx-auto w-full max-w-5xl px-6 sm:px-10 mt-6 sm:mt-auto">
         <div
-          className="closing-izone-footer mt-6 sm:mt-8 rounded-2xl bg-[#FFF9ED]/85 backdrop-blur-sm border border-[#C18A32]/35 px-4 py-3 text-center shadow-sm"
+          className="closing-izone-footer rounded-2xl bg-[#FFF9ED]/85 backdrop-blur-sm border border-[#C18A32]/35 px-4 py-3 text-center shadow-sm"
           aria-label="Branding and Contact"
         >
           <div className="closing-izone-footer-inner flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-[#593719]">
