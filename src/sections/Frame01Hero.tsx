@@ -8,6 +8,7 @@ import racLogoDefault from '@/assets/bg/rac-logo.webp';
 import { resolveBrandLogo } from '@/utils/assetResolver';
 import { EVENT_DETAILS } from '@/data/eventData';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
+import { IslamicLantern } from '@/components/common/IslamicLantern';
 import { WordReveal } from '@/components/animations/RevealText';
 
 export const Frame01Hero: React.FC = () => {
@@ -36,6 +37,14 @@ export const Frame01Hero: React.FC = () => {
         </picture>
       </div>
 
+      {/* Flanking Hanging Golden Lamps */}
+      <div className="pointer-events-none absolute top-0 left-[5%] sm:left-[12%] z-10">
+        <IslamicLantern chainLength={34} delay={0.2} />
+      </div>
+      <div className="pointer-events-none absolute top-0 right-[5%] sm:right-[12%] z-10">
+        <IslamicLantern chainLength={34} delay={1.1} />
+      </div>
+
       {/* Hero Content Positioned Cleanly Inside the Arch */}
       <div className="relative z-10 mx-auto w-full max-w-3xl px-5 sm:px-10">
         <div className="relative mx-auto px-2 sm:px-6 pt-24 sm:pt-28 pb-4 text-center">
@@ -55,7 +64,7 @@ export const Frame01Hero: React.FC = () => {
             initial={{ opacity: 0, scale: 0.94, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex items-center justify-center gap-4 sm:gap-7 mt-2.5 sm:mt-3 mb-2.5 sm:mb-3"
+            className="relative z-10 inline-flex items-center justify-center gap-4 sm:gap-7 mt-2.5 sm:mt-3 mb-2.5 sm:mb-3 rounded-2xl bg-white/80 backdrop-blur-[2px] border border-[#C18A32]/25 px-5 py-2.5 sm:px-8 sm:py-3 shadow-sm"
           >
             <img
               src={rifahLogo}
@@ -86,7 +95,7 @@ export const Frame01Hero: React.FC = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
-              className="text-base sm:text-xl md:text-2xl font-bold tracking-wider uppercase text-[#593719]"
+              className="font-cormorant text-xl sm:text-2xl md:text-3xl font-bold tracking-wider uppercase text-[#593719]"
             >
               {EVENT_DETAILS.hostLine}
             </motion.p>
@@ -94,7 +103,7 @@ export const Frame01Hero: React.FC = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 1.12, ease: [0.22, 1, 0.36, 1] }}
-              className="text-sm sm:text-base md:text-lg font-semibold tracking-[0.18em] uppercase text-[#C18A32]"
+              className="font-playfair text-sm sm:text-base md:text-lg font-semibold tracking-[0.16em] uppercase text-[#C18A32]"
             >
               {EVENT_DETAILS.chapters}
             </motion.p>
@@ -109,7 +118,7 @@ export const Frame01Hero: React.FC = () => {
             transition={{ duration: 0.55, delay: 1.28, ease: [0.22, 1, 0.36, 1] }}
             className="inline-block rounded-full border border-[#C18A32]/55 bg-[#F8F0E3]/90 px-6 sm:px-9 py-2.5 shadow-sm"
           >
-            <span className="text-xs sm:text-sm md:text-base font-bold tracking-[0.22em] uppercase text-[#593719]">
+            <span className="font-cormorant text-sm sm:text-base md:text-lg font-bold tracking-[0.2em] uppercase text-[#593719]">
               Theme: <span className="text-[#C18A32]">{EVENT_DETAILS.theme}</span>
             </span>
           </motion.div>

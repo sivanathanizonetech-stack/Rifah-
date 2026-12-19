@@ -18,10 +18,10 @@ export const Frame09VenueGuide: React.FC = () => {
       id="frame-09"
       className="relative py-20 sm:py-28 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
     >
-      <SectionBackground desktopSrc={bgFrame5Desktop} mobileSrc={bgFrame5Mobile} />
+      <SectionBackground desktopSrc={bgFrame5Desktop} mobileSrc={bgFrame5Mobile} fitClassName="object-fill" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-block text-xs font-bold uppercase tracking-[0.26em] text-[#C18A32]">
+          <span className="inline-block font-cormorant text-sm sm:text-base md:text-lg font-bold uppercase tracking-[0.26em] text-[#C18A32]">
             Venue &amp; Guest Guide
           </span>
           <WordReveal

@@ -1,15 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import bgmAudio from '@/assets/bg/bgm.mp3';
 
 export const FloatingControls: React.FC = () => {
   const [showTop, setShowTop] = useState(false);
   const [audioPlaying, setAudioPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
 
-  const audioCtxRef = useRef<AudioContext | null>(null);
-  const masterGainRef = useRef<GainNode | null>(null);
-  const oscillatorsRef = useRef<OscillatorNode[]>([]);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 420);
@@ -18,82 +17,40 @@ export const FloatingControls: React.FC = () => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const stopAmbientTone = () => {
-    oscillatorsRef.current.forEach((osc) => {
-      try {
-        osc.stop();
-        osc.disconnect();
-      } catch {
-        // already stopped
-      }
-    });
-    oscillatorsRef.current = [];
-    if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
-      audioCtxRef.current.close().catch(() => undefined);
-    }
-    audioCtxRef.current = null;
-    masterGainRef.current = null;
-  };
-
   useEffect(() => {
-    return () => stopAmbientTone();
+    const audio = new Audio(bgmAudio);
+    audio.loop = true;
+    audio.volume = 0.45;
+    audioRef.current = audio;
+
+    return () => {
+      audio.pause();
+      audioRef.current = null;
+    };
   }, []);
 
-  const togglePlay = async () => {
+  const togglePlay = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
     if (audioPlaying) {
-      stopAmbientTone();
+      audio.pause();
       setAudioPlaying(false);
       return;
     }
 
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-
-    const ctx = new AudioCtx();
-    if (ctx.state === 'suspended') {
-      await ctx.resume();
-    }
-
-    const master = ctx.createGain();
-    master.gain.setValueAtTime(0.0001, ctx.currentTime);
-    master.gain.exponentialRampToValueAtTime(muted ? 0.0001 : 0.045, ctx.currentTime + 1.2);
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(620, ctx.currentTime);
-
-    filter.connect(master);
-    master.connect(ctx.destination);
-
-    // Warm instrumental chord (D3, A3, E4) gentle pad
-    const freqs = [146.83, 220.0, 329.63];
-    const oscs = freqs.map((freq, idx) => {
-      const osc = ctx.createOscillator();
-      osc.type = idx === 1 ? 'triangle' : 'sine';
-      osc.frequency.setValueAtTime(freq, ctx.currentTime);
-      const gain = ctx.createGain();
-      gain.gain.value = idx === 0 ? 0.48 : idx === 1 ? 0.32 : 0.2;
-      osc.connect(gain);
-      gain.connect(filter);
-      osc.start();
-      return osc;
-    });
-
-    audioCtxRef.current = ctx;
-    masterGainRef.current = master;
-    oscillatorsRef.current = oscs;
-    setAudioPlaying(true);
+    audio.muted = muted;
+    audio
+      .play()
+      .then(() => setAudioPlaying(true))
+      .catch(() => setAudioPlaying(false));
   };
 
   const toggleMute = () => {
     const nextMuted = !muted;
     setMuted(nextMuted);
-    if (masterGainRef.current && audioCtxRef.current) {
-      masterGainRef.current.gain.setTargetAtTime(
-        nextMuted ? 0.0001 : 0.045,
-        audioCtxRef.current.currentTime,
-        0.15
-      );
+    if (audioRef.current) {
+      audioRef.current.muted = nextMuted;
     }
   };
 
@@ -102,7 +59,7 @@ export const FloatingControls: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-5 right-4 sm:bottom-7 sm:right-7 z-40 flex items-center gap-2.5">
+    <div className="fixed top-4 right-4 sm:top-auto sm:bottom-7 sm:right-7 z-40 flex items-center gap-2.5">
       {/* Optional Ambient Instrumental Audio Controls (never autoplays) */}
       <div className="flex items-center gap-1 rounded-full bg-[#FFF9ED]/90 backdrop-blur-md border border-[#C18A32]/45 px-2.5 py-1.5 shadow-gold">
         <button
@@ -138,7 +95,7 @@ export const FloatingControls: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: 8 }}
             onClick={scrollToTop}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#382313] hover:bg-[#593719] text-[#FFF9ED] border border-[#D4AF37]/60 shadow-gold transition-colors cursor-pointer"
+            className="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#382313] hover:bg-[#593719] text-[#FFF9ED] border border-[#D4AF37]/60 shadow-gold transition-colors cursor-pointer"
             aria-label="Scroll to top"
             title="Back to Top"
           >

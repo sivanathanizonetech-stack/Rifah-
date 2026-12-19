@@ -2,16 +2,14 @@ export type BusinessCategory =
   | 'Industrial & Manufacturing'
   | 'MSME & Associations'
   | 'Wholesale & Commercial Markets'
-  | 'Business Parks'
-  | 'Startups & Coworking';
+  | 'Business Parks';
 
 export type MapCategory =
   | 'All'
   | 'Industrial Estates'
   | 'MSME Associations'
   | 'Commercial Markets'
-  | 'Business Parks'
-  | 'Coworking & Startups';
+  | 'Business Parks';
 
 export interface TrichyBusinessLocation {
   id: string;
@@ -20,7 +18,7 @@ export interface TrichyBusinessLocation {
   mapCategory: Exclude<MapCategory, 'All'>;
   area: string;
   description: string;
-  imageKey: 'industrial' | 'msme' | 'wholesale' | 'park' | 'coworking';
+  imageKey: 'industrial' | 'msme' | 'wholesale' | 'park';
   lat: number;
   lng: number;
   googleMapsUrl: string;
@@ -43,21 +41,7 @@ export const TRICHY_BUSINESS_LOCATIONS: TrichyBusinessLocation[] = [
       'https://www.google.com/maps/search/?api=1&query=10.79,78.83',
     accessNote: 'Industrial estate zone along the Tiruchirappalli–Thanjavur highway corridor; individual private factories require prior business appointment.',
   },
-  {
-    id: 'sidco-mathur',
-    name: 'Mathur TANSIDCO Industrial Estate',
-    category: 'Industrial & Manufacturing',
-    mapCategory: 'Industrial Estates',
-    area: 'Mathur, Southern Industrial Corridor',
-    description:
-      'Prominent small and medium enterprise industrial estate (~10 km from Trichy Airport) housing general engineering, fabrication, and furniture manufacturing enterprises.',
-    imageKey: 'industrial',
-    lat: 10.755,
-    lng: 78.732,
-    googleMapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Mathur+Industrial+Estate+Tiruchirappalli',
-    accessNote: 'Managed industrial estate corridor; private manufacturing units operate by scheduled business visit.',
-  },
+
   {
     id: 'tiditssia-ariyamangalam',
     name: 'TIDITSSIA & Ariyamangalam SIDCO Complex',
@@ -103,21 +87,7 @@ export const TRICHY_BUSINESS_LOCATIONS: TrichyBusinessLocation[] = [
       'https://www.google.com/maps/search/?api=1&query=10.7353,78.7662',
     accessNote: 'Campus entry governed by SEZ security & prior company visitor pass.',
   },
-  {
-    id: 'thillai-nagar-coworking',
-    name: 'Thillai Nagar Commercial & Coworking Hub',
-    category: 'Startups & Coworking',
-    mapCategory: 'Coworking & Startups',
-    area: 'Thillai Nagar, Central Tiruchirappalli',
-    description:
-      'Active commercial and shared-workspace district home to coworking operators (including Trichy Coworks), business consultancies, and early-stage ventures.',
-    imageKey: 'coworking',
-    lat: 10.815,
-    lng: 78.685,
-    googleMapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Thillai+Nagar+Tiruchirappalli',
-    accessNote: 'Central commercial district (~8 km from Grand Empire Convention Hall, Kattur).',
-  },
+
 ];
 
 export const MAP_CATEGORIES: MapCategory[] = [
@@ -126,5 +96,4 @@ export const MAP_CATEGORIES: MapCategory[] = [
   'MSME Associations',
   'Commercial Markets',
   'Business Parks',
-  'Coworking & Startups',
 ];

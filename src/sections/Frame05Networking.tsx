@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Award, BriefcaseBusiness, Handshake, Lightbulb } from 'lucide-react';
 import netDesktop from '@/assets/bg/networking-handshake-desktop.webp';
 import netMobile from '@/assets/bg/networking-handshake-mobile.webp';
+import businessFrame from '@/assets/bg/business_frame.webp';
 import bgFrame5Desktop from '@/assets/bg/frame_5.webp';
 import bgFrame5Mobile from '@/assets/bg/frame_5_mobile.webp';
 import { NETWORKING_CARDS } from '@/data/eventData';
@@ -18,30 +19,32 @@ export const Frame05Networking: React.FC = () => {
   return (
     <section
       id="frame-05"
-      className="relative py-20 sm:py-28 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
+      className="relative pt-28 pb-20 sm:py-28 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
     >
-      <SectionBackground desktopSrc={bgFrame5Desktop} mobileSrc={bgFrame5Mobile} />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <SectionBackground desktopSrc={bgFrame5Desktop} mobileSrc={bgFrame5Mobile} fitClassName="object-fill" />
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Narrative + 4 Networking Cards */}
           <div className="lg:col-span-6">
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.26em] text-[#C18A32]">
-              Connections &amp; Collaboration
-            </span>
-            <WordReveal
-              as="h2"
-              text="Business Networking"
-              highlightWords={['Networking']}
-              className="mt-2 font-cormorant text-4xl sm:text-5xl lg:text-6xl font-bold text-[#382313]"
-            />
-            <OrnamentalDivider className="my-5 !mx-0" width="md" />
+            <div className="text-center lg:text-left">
+              <span className="inline-block font-cormorant text-sm sm:text-base md:text-lg font-bold uppercase tracking-[0.26em] text-[#C18A32]">
+                Connections &amp; Collaboration
+              </span>
+              <WordReveal
+                as="h2"
+                text="Business Networking"
+                highlightWords={['Networking']}
+                className="mt-2 font-cormorant text-4xl sm:text-5xl lg:text-6xl font-bold text-[#382313]"
+              />
+              <OrnamentalDivider className="my-5 mx-auto lg:!mx-0" width="md" />
+            </div>
 
             <LineReveal
               lines={[
                 'Connect with entrepreneurs, traders and professionals.',
                 'Discover new opportunities, build meaningful partnerships and strengthen business relationships.',
               ]}
-              lineClassName="text-base sm:text-lg leading-relaxed text-[#593719] mb-1.5"
+              lineClassName="text-base sm:text-lg leading-relaxed text-[#593719] text-justify mb-1.5"
             />
 
             <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -67,7 +70,7 @@ export const Frame05Networking: React.FC = () => {
                     <h3 className="font-cormorant text-xl sm:text-2xl font-bold text-[#382313]">
                       {card.title}
                     </h3>
-                    <p className="mt-2 text-sm text-[#593719]/90 leading-relaxed">
+                    <p className="mt-2 text-sm text-[#593719]/90 leading-relaxed text-justify">
                       {card.description}
                     </p>
                   </motion.div>
@@ -76,19 +79,25 @@ export const Frame05Networking: React.FC = () => {
             </div>
           </div>
 
-          {/* Diagonal Split Mask Visual */}
-          <div className="lg:col-span-6">
-            <MaskReveal variant="diagonal-split">
-              <div className="relative p-2.5 sm:p-3.5 rounded-t-[200px] sm:rounded-t-[260px] rounded-b-3xl bg-[#FFF9ED] border border-[#C18A32]/55 shadow-gold-lg">
-                <div className="aspect-[3/4] lg:aspect-[16/11] overflow-hidden rounded-t-[190px] sm:rounded-t-[250px] rounded-b-2xl bg-[#E8D3B1]">
+          {/* Framed Networking Visual (Matches Left Column Height on Desktop) */}
+          <div className="lg:col-span-6 flex">
+            <MaskReveal variant="diagonal-split" className="w-full flex">
+              <div className="relative w-full h-full rounded-2xl bg-[#FFF9ED] p-2.5 shadow-gold-lg flex flex-col">
+                <div className="relative aspect-[3/4] lg:aspect-auto lg:flex-1 overflow-hidden rounded-xl bg-[#E8D3B1]">
                   <ResponsivePicture
                     desktopSrc={netDesktop}
                     mobileSrc={netMobile}
                     alt="Two businessmen shaking hands in a golden-lit Islamic summit hall"
                     objectPosition="center center"
                   />
+                  <img
+                    src={businessFrame}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-10 h-full w-full object-fill mix-blend-multiply"
+                  />
                 </div>
-                <div className="mt-3 px-4 pb-1 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#593719]">
+                <div className="mt-3 px-4 pb-1 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#593719] shrink-0">
                   <span>Trusted Relationships</span>
                   <span className="text-[#C18A32] font-semibold">B2B Conclave</span>
                 </div>
