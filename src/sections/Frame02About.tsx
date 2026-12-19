@@ -6,7 +6,6 @@ import aboutFrame from '@/assets/bg/about_frame.webp';
 import bgFrame2Desktop from '@/assets/bg/frame_2.webp';
 import bgFrame2Mobile from '@/assets/bg/frame_2_mobile.png';
 import { ABOUT_FOCUS_ITEMS, EVENT_DETAILS } from '@/data/eventData';
-import { useCountdown } from '@/hooks/useCountdown';
 import { ResponsivePicture } from '@/components/common/ResponsivePicture';
 import { SectionBackground } from '@/components/common/SectionBackground';
 import { OrnamentalDivider } from '@/components/common/OrnamentalDivider';
@@ -23,8 +22,6 @@ const GROWTH_BARS = [
 ];
 
 export const Frame02About: React.FC = () => {
-  const countdown = useCountdown(EVENT_DETAILS.isoDate);
-
   return (
     <section
       id="frame-02"
@@ -75,36 +72,9 @@ export const Frame02About: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Countdown -> Intro -> Unified Growth-Graph Story Timeline */}
+          {/* Right Column: Intro -> Unified Growth-Graph Story Timeline */}
           <div className="lg:col-span-7 space-y-6">
-            {/* 1. Live Conclave Countdown Timer */}
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.24em] font-semibold text-[#593719] mb-2.5 text-center lg:text-left">
-                {countdown.hasStarted ? 'Conclave Day Has Arrived' : 'Countdown to the Conclave'}
-              </p>
-              <div className="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto lg:mx-0">
-                {[
-                  { label: 'Days', value: countdown.days },
-                  { label: 'Hours', value: countdown.hours },
-                  { label: 'Minutes', value: countdown.minutes },
-                  { label: 'Seconds', value: countdown.seconds },
-                ].map((unit) => (
-                  <div
-                    key={unit.label}
-                    className="rounded-xl bg-[#382313] text-[#FFF9ED] border border-[#D4AF37]/45 py-2.5 px-2 text-center shadow-sm"
-                  >
-                    <span className="block font-cormorant text-2xl sm:text-3xl font-bold text-[#E8CA64] leading-none">
-                      {String(unit.value).padStart(2, '0')}
-                    </span>
-                    <span className="mt-1 block text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#E8D3B1]">
-                      {unit.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* 2. Intro Paragraph */}
+            {/* 1. Intro Paragraph */}
             <p className="text-sm sm:text-base lg:text-lg leading-relaxed text-[#593719] text-justify">
               RIFAH is a business network bringing together entrepreneurs, professionals and change-makers to encourage ethical business practices, networking, collaboration and inclusive growth.
             </p>
@@ -188,12 +158,9 @@ export const Frame02About: React.FC = () => {
                     >
                       {idx + 1}
                     </span>
-                    <h3 className="font-cormorant text-lg sm:text-xl font-bold text-[#382313] leading-snug">
+                    <h3 className="font-cormorant text-xl sm:text-2xl font-bold text-[#382313] leading-snug">
                       {item.title}
                     </h3>
-                    <p className="mt-0.5 text-xs sm:text-sm leading-relaxed text-[#593719] text-justify">
-                      {item.description}
-                    </p>
                   </motion.li>
                 ))}
               </ol>

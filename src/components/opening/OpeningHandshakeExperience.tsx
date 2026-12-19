@@ -11,6 +11,7 @@ import { GoldGlitterOverlay } from '@/components/common/GoldGlitterOverlay';
 
 interface OpeningHandshakeExperienceProps {
   onEnterConclave: () => void;
+  onStartAudio?: () => void;
 }
 
 type EntranceStage = 'idle' | 'zooming' | 'opening' | 'entering';
@@ -24,6 +25,7 @@ const STAGE_LABEL: Record<EntranceStage, string> = {
 
 export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProps> = ({
   onEnterConclave,
+  onStartAudio,
 }) => {
   const [stage, setStage] = useState<EntranceStage>('idle');
   const [hasStarted, setHasStarted] = useState(false);
@@ -81,6 +83,7 @@ export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProp
     if (!assetsReady || startedRef.current) return;
     startedRef.current = true;
     setHasStarted(true);
+    onStartAudio?.();
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
@@ -110,7 +113,7 @@ export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProp
   const isDoorOpen = stage === 'opening' || stage === 'entering';
   const isEntering = stage === 'entering';
 
-  const bgScale = isEntering ? 2.55 : isDoorOpen ? 2.15 : isZooming ? 1.55 : 1.01;
+  const bgScale = isEntering ? 2.55 : isDoorOpen ? 2.15 : isZooming ? 1.55 : 1;
 
   return (
     <motion.section
@@ -131,7 +134,8 @@ export const OpeningHandshakeExperience: React.FC<OpeningHandshakeExperienceProp
           mobileSrc={openingMobileBg}
           alt="RIFAH Annual Conclave 2027 illuminated grand entrance"
           loading="eager"
-          objectPosition="center center"
+          objectPosition="center top"
+          imgClassName="!object-fill md:!object-cover"
         />
 
         <div

@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, MapPin } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, MapPin } from 'lucide-react';
 import imgIndustrial from '@/assets/bg/trichy-industrial-hub.webp';
 import imgMsme from '@/assets/bg/trichy-msme-centre.webp';
 import imgWholesale from '@/assets/bg/trichy-wholesale-market.webp';
@@ -30,15 +30,57 @@ interface Frame07ExploreBusinessProps {
 export const Frame07ExploreBusiness: React.FC<Frame07ExploreBusinessProps> = ({
   onSelectLocationForMap,
 }) => {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const isPausedRef = useRef(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
   const handleInspectOnMap = (id: string) => {
     onSelectLocationForMap(id);
     document.getElementById('frame-08')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleScroll = () => {
+    const el = scrollContainerRef.current;
+    if (!el || el.children.length === 0) return;
+    const cardWidth = (el.children[0] as HTMLElement).offsetWidth + 16;
+    const idx = Math.round(el.scrollLeft / cardWidth);
+    setActiveIndex(Math.max(0, Math.min(TRICHY_BUSINESS_LOCATIONS.length - 1, idx)));
+  };
+
+  const scrollToCard = (idx: number) => {
+    const el = scrollContainerRef.current;
+    if (!el || !el.children[idx]) return;
+    const card = el.children[idx] as HTMLElement;
+    const targetLeft = card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2;
+    el.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    setActiveIndex(idx);
+  };
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const timer = window.setInterval(() => {
+      if (isPausedRef.current || window.innerWidth >= 768) return;
+      setActiveIndex((prev) => {
+        const next = (prev + 1) % TRICHY_BUSINESS_LOCATIONS.length;
+        const el = scrollContainerRef.current;
+        if (el && el.children[next]) {
+          const card = el.children[next] as HTMLElement;
+          const targetLeft = card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2;
+          el.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+        return next;
+      });
+    }, 3500);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
   return (
     <section
       id="frame-07"
-      className="relative pt-44 pb-20 sm:pt-32 sm:pb-28 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
+      className="relative pt-16 pb-12 sm:pt-20 sm:pb-20 bg-[#F8F0E3] bg-islamic-lattice-subtle overflow-hidden"
     >
       <SectionBackground desktopSrc={bgFrame7Desktop} mobileSrc={bgFrame7Mobile} fitClassName="object-fill" />
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -50,7 +92,7 @@ export const Frame07ExploreBusiness: React.FC<Frame07ExploreBusinessProps> = ({
             as="h2"
             text="Explore Trichy Business Ecosystem"
             highlightWords={['Trichy', 'Business']}
-            className="mt-2 font-cormorant text-4xl sm:text-5xl lg:text-6xl font-bold text-[#382313]"
+            className="mt-1 font-playfair sm:font-cormorant text-4xl sm:text-5xl lg:text-6xl font-extrabold sm:font-bold leading-[1.06] text-[#5C170E] drop-shadow-[0_2px_10px_rgba(193,138,50,0.25)]"
           />
           <OrnamentalDivider className="my-5" width="md" />
           <p className="text-sm sm:text-base text-[#593719] leading-relaxed">
@@ -58,8 +100,26 @@ export const Frame07ExploreBusiness: React.FC<Frame07ExploreBusinessProps> = ({
           </p>
         </div>
 
-        {/* Location Cards Grid */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Location Cards: Swipeable 1-at-a-time on Mobile, 2x2 Grid on Desktop */}
+        <div
+          ref={scrollContainerRef}
+          onScroll={handleScroll}
+          onTouchStart={() => {
+            isPausedRef.current = true;
+          }}
+          onTouchEnd={() => {
+            window.setTimeout(() => {
+              isPausedRef.current = false;
+            }, 4000);
+          }}
+          onMouseEnter={() => {
+            isPausedRef.current = true;
+          }}
+          onMouseLeave={() => {
+            isPausedRef.current = false;
+          }}
+          className="mt-10 flex md:grid md:grid-cols-2 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth pb-3 md:pb-0 -mx-4 px-6 md:mx-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {TRICHY_BUSINESS_LOCATIONS.map((loc, idx) => (
             <motion.article
               key={loc.id}
@@ -67,7 +127,7 @@ export const Frame07ExploreBusiness: React.FC<Frame07ExploreBusinessProps> = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.05 }}
               transition={{ duration: 0.55, delay: idx * 0.08 }}
-              className="group rounded-2xl bg-[#FFF9ED] border border-[#C18A32]/40 hover:border-[#D4AF37] p-5 shadow-card hover:shadow-gold transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
+              className="group shrink-0 w-[84vw] max-w-[360px] md:w-auto md:max-w-none snap-center rounded-2xl bg-[#FFF9ED] border border-[#C18A32]/40 hover:border-[#D4AF37] p-5 shadow-card hover:shadow-gold transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between"
             >
               <div>
                 {/* Horizontal Wipe Mask inside Islamic Arch Container */}
@@ -99,7 +159,7 @@ export const Frame07ExploreBusiness: React.FC<Frame07ExploreBusinessProps> = ({
               </div>
 
               <div className="mt-5 pt-4 border-t border-[#C18A32]/20 space-y-2.5">
-                <p className="text-[11px] text-[#593719]/80 leading-snug">{loc.accessNote}</p>
+              
                 <div className="flex items-center justify-between gap-2">
                   <button
                     type="button"
@@ -122,6 +182,43 @@ export const Frame07ExploreBusiness: React.FC<Frame07ExploreBusinessProps> = ({
               </div>
             </motion.article>
           ))}
+        </div>
+
+        {/* Mobile Swipe Controls & Pagination Dots */}
+        <div className="mt-4 flex md:hidden items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={() => scrollToCard(Math.max(0, activeIndex - 1))}
+            disabled={activeIndex === 0}
+            aria-label="Previous business location"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C18A32]/50 bg-[#FFF9ED] text-[#5C170E] disabled:opacity-35 cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          <div className="flex items-center gap-2">
+            {TRICHY_BUSINESS_LOCATIONS.map((loc, idx) => (
+              <button
+                key={loc.id}
+                type="button"
+                onClick={() => scrollToCard(idx)}
+                aria-label={`Show ${loc.name}`}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  activeIndex === idx ? 'w-6 bg-[#5C170E]' : 'w-2 bg-[#C18A32]/45'
+                }`}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => scrollToCard(Math.min(TRICHY_BUSINESS_LOCATIONS.length - 1, activeIndex + 1))}
+            disabled={activeIndex === TRICHY_BUSINESS_LOCATIONS.length - 1}
+            aria-label="Next business location"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C18A32]/50 bg-[#FFF9ED] text-[#5C170E] disabled:opacity-35 cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </section>

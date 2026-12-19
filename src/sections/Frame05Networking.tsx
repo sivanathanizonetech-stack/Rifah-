@@ -34,7 +34,7 @@ export const Frame05Networking: React.FC = () => {
                 as="h2"
                 text="Business Networking"
                 highlightWords={['Networking']}
-                className="mt-2 font-cormorant text-4xl sm:text-5xl lg:text-6xl font-bold text-[#382313]"
+                className="mt-1 font-playfair sm:font-cormorant text-4xl sm:text-5xl lg:text-6xl font-extrabold sm:font-bold leading-[1.06] text-[#5C170E] drop-shadow-[0_2px_10px_rgba(193,138,50,0.25)]"
               />
               <OrnamentalDivider className="my-5 mx-auto lg:!mx-0" width="md" />
             </div>

@@ -45,15 +45,15 @@ const SponsorBoxCard: React.FC<{
         <div
           className={`absolute z-10 flex items-center justify-center overflow-hidden ${
             featured
-              ? 'inset-x-14 inset-y-10 sm:inset-x-16 sm:inset-y-12'
-              : 'inset-x-9 inset-y-7 sm:inset-x-12 sm:inset-y-9'
+              ? 'inset-x-10 inset-y-7 sm:inset-x-12 sm:inset-y-9'
+              : 'inset-x-5 inset-y-4 sm:inset-x-7 sm:inset-y-5'
           }`}
         >
           {logoSrc ? (
             <img
               src={logoSrc}
               alt={`${sponsor.name} Logo`}
-              className="max-h-[76%] max-w-[78%] w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+              className="h-[88%] w-[88%] object-contain transition-transform duration-300 group-hover:scale-[1.03]"
             />
           ) : (
             /* Clean Emblem Seal Placeholder when original sponsor logo file is not yet placed in src/assets/sponsors/ */
@@ -97,7 +97,7 @@ export const Frame10Sponsors: React.FC = () => {
   return (
     <section
       id="frame-10"
-      className="relative pt-56 pb-56 sm:py-28 bg-[#E8D3B1] bg-islamic-lattice overflow-hidden"
+      className="relative pt-24 pb-24 sm:py-24 bg-[#E8D3B1] bg-islamic-lattice overflow-hidden"
     >
       <SectionBackground desktopSrc={bgFrame4Desktop} mobileSrc={bgFrame4Mobile} fitClassName="object-fill" />
       <div className="relative z-10 mx-auto max-w-7xl px-7 sm:px-6 lg:px-8">
@@ -109,7 +109,7 @@ export const Frame10Sponsors: React.FC = () => {
             as="h2"
             text="Sponsors & Partners"
             highlightWords={['Sponsors', 'Partners']}
-            className="mt-2 font-cormorant text-3xl sm:text-5xl lg:text-6xl font-bold text-[#382313]"
+            className="mt-1 font-playfair sm:font-cormorant text-4xl sm:text-5xl lg:text-6xl font-extrabold sm:font-bold leading-[1.06] text-[#5C170E] drop-shadow-[0_2px_10px_rgba(193,138,50,0.25)]"
           />
           <OrnamentalDivider className="my-5" width="md" />
           <p className="text-sm sm:text-base text-[#593719] leading-relaxed">
@@ -119,12 +119,11 @@ export const Frame10Sponsors: React.FC = () => {
 
         {/* TITLE SPONSOR */}
         <div className="mt-12">
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <span className="h-px w-10 shrink-0 bg-[#C18A32]/65" />
-            <h3 className="text-center font-cormorant text-xl sm:text-2xl font-bold uppercase tracking-[0.24em] text-[#593719]">
+          <div className="text-center mb-6">
+            <h3 className="mt-2 inline-block rounded-md bg-gradient-to-r from-[#C18A32] via-[#F5DC86] to-[#C18A32] border border-[#C18A32] px-5 sm:px-8 py-1 font-playfair sm:font-cormorant text-xl sm:text-3xl lg:text-4xl font-extrabold sm:font-bold leading-tight text-[#5C170E] shadow-sm whitespace-nowrap">
               Title Sponsor
             </h3>
-            <span className="h-px w-10 shrink-0 bg-[#C18A32]/65" />
+            <OrnamentalDivider className="mt-3" width="sm" />
           </div>
           <div className="max-w-lg mx-auto">
             <SponsorBoxCard sponsor={TITLE_SPONSOR} index={0} featured />
@@ -133,12 +132,11 @@ export const Frame10Sponsors: React.FC = () => {
 
         {/* CO-SPONSORS (Desktop: 3 columns, Mobile: 2 columns) */}
         <div className="mt-16">
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <span className="h-px w-10 shrink-0 bg-[#C18A32]/65" />
-            <h3 className="text-center font-cormorant text-xl sm:text-2xl font-bold uppercase tracking-[0.24em] text-[#593719]">
+          <div className="text-center mb-6">
+            <h3 className="mt-2 inline-block rounded-md bg-gradient-to-r from-[#C18A32] via-[#F5DC86] to-[#C18A32] border border-[#C18A32] px-5 sm:px-8 py-1 font-playfair sm:font-cormorant text-xl sm:text-3xl lg:text-4xl font-extrabold sm:font-bold leading-tight text-[#5C170E] shadow-sm whitespace-nowrap">
               Co-Sponsors
             </h3>
-            <span className="h-px w-10 shrink-0 bg-[#C18A32]/65" />
+            <OrnamentalDivider className="mt-3" width="sm" />
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
             {CO_SPONSORS.map((sponsor, idx) => (
@@ -149,12 +147,11 @@ export const Frame10Sponsors: React.FC = () => {
 
         {/* ASSOCIATE SPONSORS (Centered last row on Desktop & Mobile) */}
         <div className="mt-16">
-          <div className="flex items-center justify-center gap-3 mb-6">
-            <span className="h-px w-10 shrink-0 bg-[#C18A32]/65" />
-            <h3 className="text-center font-cormorant text-xl sm:text-2xl font-bold uppercase tracking-[0.24em] text-[#593719]">
+          <div className="text-center mb-6">
+            <h3 className="mt-2 inline-block rounded-md bg-gradient-to-r from-[#C18A32] via-[#F5DC86] to-[#C18A32] border border-[#C18A32] px-5 sm:px-8 py-1 font-playfair sm:font-cormorant text-xl sm:text-3xl lg:text-4xl font-extrabold sm:font-bold leading-tight text-[#5C170E] shadow-sm whitespace-nowrap">
               Associate Sponsors
             </h3>
-            <span className="h-px w-10 shrink-0 bg-[#C18A32]/65" />
+            <OrnamentalDivider className="mt-3" width="sm" />
           </div>
           <div className="flex flex-wrap justify-center gap-3.5 sm:gap-5">
             {ASSOCIATE_SPONSORS.map((sponsor, idx) => (
